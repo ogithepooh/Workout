@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>NFL Program — Kişisel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--s1:#0e0e1c;--s2:#14142a;
+  --border:#22223a;--red:#f03;--orange:#ff6b2b;--gold:#f5c518;
+  --green:#00e676;--cyan:#00cfff;--purple:#9b59ff;
+  --text:#f0f0fa;--muted:#6868a0;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;max-width:600px;margin:0 auto;}
+
+/* ── HERO ── */
+.hero{padding:24px 18px 18px;background:linear-gradient(135deg,#07070f 0%,#140008 60%,#07070f 100%);border-bottom:1px solid var(--border);}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.hero-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,0,51,.1);border:1px solid rgba(255,0,51,.25);padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:.92;letter-spacing:1px;}
+.hero h1 span{color:var(--red);}
+.hero-sub{color:var(--muted);font-size:11px;margin-top:5px;}
+
+/* Week badge */
+.week-badge{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:8px 14px;text-align:center;flex-shrink:0;}
+.week-badge .wn{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);line-height:1;}
+.week-badge .wl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.week-badge .phase-tag{font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;margin-top:4px;display:block;text-align:center;}
+
+/* Stats row */
+.hero-stats{display:flex;gap:7px;margin-top:14px;overflow-x:auto;scrollbar-width:none;}
+.hero-stats::-webkit-scrollbar{display:none;}
+.hstat{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:9px 14px;flex-shrink:0;}
+.hstat .hl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.hstat .hv{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--text);}
+
+/* ── WEEK SELECTOR ── */
+.week-selector{background:var(--s1);border-bottom:1px solid var(--border);padding:12px 18px;}
+.ws-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.ws-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.ws-row::-webkit-scrollbar{display:none;}
+.wk-btn{flex-shrink:0;width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:18px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;}
+.wk-btn.active{background:var(--red);border-color:var(--red);color:#fff;}
+.wk-btn.phase2{border-color:rgba(255,107,43,.3);}
+.wk-btn.phase2.active{background:var(--orange);border-color:var(--orange);}
+.wk-btn.phase3{border-color:rgba(0,230,118,.3);}
+.wk-btn.phase3.active{background:var(--green);border-color:var(--green);color:#000;}
+.wk-btn.done{position:relative;}
+.wk-btn.done::after{content:'✓';position:absolute;top:-4px;right:-4px;background:var(--green);color:#000;width:14px;height:14px;border-radius:50%;font-size:8px;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;font-weight:700;}
+
+/* ── PHASE BANNER ── */
+.phase-banner{margin:14px 18px 0;border-radius:11px;padding:12px 16px;display:flex;align-items:center;gap:12px;}
+.phase-banner.p1{background:rgba(255,0,51,.08);border:1px solid rgba(255,0,51,.2);}
+.phase-banner.p2{background:rgba(255,107,43,.08);border:1px solid rgba(255,107,43,.2);}
+.phase-banner.p3{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);}
+.pb-icon{font-size:28px;flex-shrink:0;}
+.pb-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.5px;}
+.p1 .pb-title{color:var(--red);}
+.p2 .pb-title{color:var(--orange);}
+.p3 .pb-title{color:var(--green);}
+.pb-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;}
+
+/* ── WEEK TARGETS ── */
+.targets-section{margin:12px 18px 0;}
+.targets-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.targets-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.targets-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.tgt{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.tgt-name{font-size:10px;color:var(--muted);margin-bottom:3px;}
+.tgt-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);}
+.tgt-sets{font-size:10px;color:var(--muted);margin-top:1px;}
+.tgt-tip{font-size:10px;color:var(--green);margin-top:2px;}
+
+/* ── DAY NAV ── */
+.day-nav{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--s1);border-bottom:1px solid var(--border);margin-top:14px;}
+.day-nav::-webkit-scrollbar{display:none;}
+.day-btn{flex:1;min-width:80px;padding:12px 8px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;cursor:pointer;letter-spacing:.3px;transition:all .2s;white-space:nowrap;text-align:center;}
+.day-btn.active{color:var(--red);border-bottom-color:var(--red);}
+
+/* ── PANELS ── */
+.panel{display:none;padding:0 18px 80px;}
+.panel.active{display:block;}
+
+/* Day header */
+.day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 0 12px;}
+.day-head h2{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;line-height:1;margin-bottom:4px;}
+.day-head h2 em{font-style:normal;color:var(--red);}
+.day-head p{color:var(--muted);font-size:11px;}
+.day-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;}
+.dtag{padding:2px 9px;border-radius:100px;font-size:9px;font-weight:700;}
+.dtag-red{background:rgba(255,0,51,.12);color:var(--red);border:1px solid rgba(255,0,51,.22);}
+.dtag-orange{background:rgba(255,107,43,.12);color:var(--orange);border:1px solid rgba(255,107,43,.22);}
+.dtag-green{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.22);}
+.dtag-cyan{background:rgba(0,207,255,.12);color:var(--cyan);border:1px solid rgba(0,207,255,.22);}
+.dtag-purple{background:rgba(155,89,255,.12);color:var(--purple);border:1px solid rgba(155,89,255,.22);}
+.dur-box{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;text-align:center;flex-shrink:0;}
+.dur-box .db{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);display:block;}
+.dur-box .ds{font-size:9px;color:var(--muted);}
+
+/* Block divider */
+.block-divider{display:flex;align-items:center;gap:8px;padding:14px 0 10px;}
+.bd-line{flex:1;height:1px;background:var(--border);}
+.bd-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:100px;}
+.bd-upper{background:rgba(255,0,51,.1);color:var(--red);border:1px solid rgba(255,0,51,.2);}
+.bd-lower{background:rgba(155,89,255,.1);color:var(--purple);border:1px solid rgba(155,89,255,.2);}
+
+.sec-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;margin-top:14px;display:flex;align-items:center;gap:8px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* Warmup */
+.warmup-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px;}
+.wi{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:11px;}
+.wi .icon{font-size:16px;flex-shrink:0;}
+.wi span{font-size:9px;color:var(--muted);display:block;}
+
+/* ── EXERCISE CARD ── */
+.ex-list{display:flex;flex-direction:column;gap:8px;}
+.ex-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s;}
+.ex-card.open{border-color:var(--red);}
+
+.ex-row{display:grid;grid-template-columns:76px 1fr 36px;align-items:center;}
+.ex-img{width:76px;height:64px;background:var(--s2);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;}
+.ex-img svg{width:68px;height:56px;}
+.ex-img::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.stripe-red .ex-img::after{background:var(--red);}
+.stripe-orange .ex-img::after{background:var(--orange);}
+.stripe-cyan .ex-img::after{background:var(--cyan);}
+.stripe-green .ex-img::after{background:var(--green);}
+.stripe-purple .ex-img::after{background:var(--purple);}
+.stripe-gold .ex-img::after{background:var(--gold);}
+
+.ex-info{padding:9px 11px;}
+.ex-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px;}
+
+/* Dynamic weight badge */
+.ex-weight{display:inline-flex;align-items:center;gap:4px;background:rgba(245,197,24,.12);border:1px solid rgba(245,197,24,.25);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;}
+.ex-weight.phase2{background:rgba(255,107,43,.12);border-color:rgba(255,107,43,.25);color:var(--orange);}
+.ex-weight.phase3{background:rgba(0,230,118,.12);border-color:rgba(0,230,118,.25);color:var(--green);}
+
+.ex-chips{display:flex;gap:4px;flex-wrap:wrap;}
+.chip{background:var(--s2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;font-size:9px;font-weight:500;color:var(--muted);}
+.chip-red{background:rgba(255,0,51,.1);color:var(--red);border-color:rgba(255,0,51,.2);}
+.chip-orange{background:rgba(255,107,43,.1);color:var(--orange);border-color:rgba(255,107,43,.2);}
+.chip-green{background:rgba(0,230,118,.1);color:var(--green);border-color:rgba(0,230,118,.2);}
+.chip-purple{background:rgba(155,89,255,.1);color:var(--purple);border-color:rgba(155,89,255,.2);}
+
+.ex-chevron{width:36px;height:64px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;transition:transform .3s;}
+.ex-card.open .ex-chevron{transform:rotate(180deg);}
+
+.ex-detail{display:none;border-top:1px solid var(--border);background:var(--s2);padding:12px;}
+.ex-card.open .ex-detail{display:block;}
+
+.detail-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;}
+.dstat{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:7px 5px;text-align:center;}
+.dstat .dv{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gold);display:block;line-height:1;}
+.dstat .dl{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-top:2px;}
+
+/* Set logger */
+.set-logger{margin-bottom:10px;}
+.sl-title{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.sl-rows{display:flex;flex-direction:column;gap:5px;}
+.sl-row{display:grid;grid-template-columns:30px 1fr 1fr 36px;gap:6px;align-items:center;}
+.sl-set{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--muted);text-align:center;}
+.sl-input{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:6px 8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);text-align:center;width:100%;}
+.sl-input:focus{outline:none;border-color:var(--gold);}
+.sl-check{width:32px;height:32px;border-radius:7px;border:1px solid var(--border);background:var(--s1);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;}
+.sl-check.done{background:var(--green);border-color:var(--green);}
+.sl-input-label{font-size:8px;color:var(--muted);text-align:center;margin-top:2px;}
+
+.ex-note{background:rgba(255,0,51,.05);border:1px solid rgba(255,0,51,.12);border-left:3px solid var(--red);border-radius:0 7px 7px 0;padding:8px 10px;font-size:11px;color:#bbbbd8;line-height:1.5;margin-bottom:8px;}
+.ex-note strong{color:var(--red);}
+.ex-note.no{background:rgba(255,107,43,.05);border-color:rgba(255,107,43,.12);border-left-color:var(--orange);}
+.ex-note.no strong{color:var(--orange);}
+.ex-note.nc{background:rgba(0,207,255,.05);border-color:rgba(0,207,255,.12);border-left-color:var(--cyan);}
+.ex-note.nc strong{color:var(--cyan);}
+.ex-note.ng{background:rgba(0,230,118,.05);border-color:rgba(0,230,118,.12);border-left-color:var(--green);}
+.ex-note.ng strong{color:var(--green);}
+.ex-note.np{background:rgba(155,89,255,.05);border-color:rgba(155,89,255,.12);border-left-color:var(--purple);}
+.ex-note.np strong{color:var(--purple);}
+
+.mtags{display:flex;gap:4px;flex-wrap:wrap;}
+.mtag{font-size:9px;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.04);color:var(--muted);border:1px solid var(--border);}
+.mtag.p{background:rgba(255,0,51,.1);color:var(--red);border-color:rgba(255,0,51,.2);}
+.mtag.po{background:rgba(255,107,43,.1);color:var(--orange);border-color:rgba(255,107,43,.2);}
+.mtag.pg{background:rgba(0,230,118,.1);color:var(--green);border-color:rgba(0,230,118,.2);}
+.mtag.pc{background:rgba(0,207,255,.1);color:var(--cyan);border-color:rgba(0,207,255,.2);}
+.mtag.pp{background:rgba(155,89,255,.1);color:var(--purple);border-color:rgba(155,89,255,.2);}
+
+/* ── INFO PANEL ── */
+.info-tabs{display:flex;border-bottom:1px solid var(--border);margin-top:14px;}
+.itab{flex:1;padding:11px 6px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;text-align:center;letter-spacing:.3px;}
+.itab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.ipanel{display:none;padding-top:14px;}
+.ipanel.active{display:block;}
+
+.prog-table{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px;}
+.prog-row{display:grid;grid-template-columns:52px 1fr 1fr;padding:10px 12px;border-bottom:1px solid rgba(34,34,58,.5);font-size:11px;align-items:center;}
+.prog-row:last-child{border-bottom:none;}
+.prog-row.hdr{background:var(--s2);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;padding:7px 12px;}
+.prog-row.current-week{background:rgba(245,197,24,.06);border-left:3px solid var(--gold);}
+.prog-wk{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red);}
+.prog-wk.cw{color:var(--gold);}
+
+.nut-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.ncard{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:11px;text-align:center;}
+.ncard .nv{font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;}
+.ncard .nu{font-size:8px;color:var(--muted);}
+.ncard .nn{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:4px;}
+.nc-kcal .nv{color:var(--red);}
+.nc-prot .nv{color:var(--green);}
+.nc-carb .nv{color:var(--gold);}
+.nc-fat .nv{color:var(--orange);}
+.nc-water .nv{color:var(--cyan);}
+
+.rules-box{background:linear-gradient(135deg,rgba(255,0,51,.04),rgba(255,0,51,.02));border:1px solid rgba(255,0,51,.12);border-radius:12px;padding:14px;}
+.rules-box h3{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red);margin-bottom:10px;}
+.rule{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid rgba(34,34,58,.5);font-size:11px;color:#a8a8cc;line-height:1.5;}
+.rule:last-child{border-bottom:none;padding-bottom:0;}
+.rn{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--red);flex-shrink:0;width:18px;line-height:1;}
+.rule strong{color:var(--text);}
+
+/* app badge */
+.app-card{background:var(--s1);border:1px solid var(--border);border-radius:11px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.app-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.app-info .app-name{font-weight:700;font-size:13px;color:var(--text);}
+.app-info .app-desc{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.app-info .app-use{font-size:10px;color:var(--gold);margin-top:3px;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div>
+      <div class="hero-pill">🏈 NFL Program</div>
+      <h1>GÜÇ &<br><span>GÖRSELLİK</span></h1>
+      <p class="hero-sub">12 Hafta · 3 Gün/Hafta · 75 kg · 175 cm · 30 Yaş</p>
+    </div>
+    <div class="week-badge">
+      <div class="wn" id="badge-week">1</div>
+      <div class="wl">Hafta</div>
+      <span class="phase-tag" id="badge-phase" style="background:rgba(255,0,51,.15);color:var(--red);">FAZ 1</span>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hl">Süre</div><div class="hv">75–85dk</div></div>
+    <div class="hstat"><div class="hl">Bench Başlangıç</div><div class="hv">25 kg</div></div>
+    <div class="hstat"><div class="hl">Hedef</div><div class="hv">50 kg</div></div>
+    <div class="hstat"><div class="hl">Protein</div><div class="hv">155g</div></div>
+  </div>
+</div>
+
+<!-- WEEK SELECTOR -->
+<div class="week-selector">
+  <div class="ws-label">📅 Hafta Seç</div>
+  <div class="ws-row" id="weekBtns"></div>
+</div>
+
+<!-- PHASE BANNER -->
+<div class="phase-banner p1" id="phaseBanner">
+  <div class="pb-icon" id="phaseIcon">🎯</div>
+  <div>
+    <div class="pb-title" id="phaseTitle">FAZ 1 — TEKNİK & ADAPTASYON</div>
+    <div class="pb-desc" id="phaseDesc">Hafif ağırlık, form önceliği. Vücudun hareketleri öğreniyor. Ağırlık artırmak için acele etme.</div>
+  </div>
+</div>
+
+<!-- WEEK TARGETS -->
+<div class="targets-section">
+  <div class="targets-title">Bu Hafta Hedef Ağırlıklar</div>
+  <div class="targets-grid" id="targetsGrid"></div>
+</div>
+
+<!-- DAY NAV -->
+<div class="day-nav">
+  <button class="day-btn active" onclick="switchDay(0)">Gün A<br><span style="font-size:9px;opacity:.6">Pazartesi</span></button>
+  <button class="day-btn" onclick="switchDay(1)">Gün B<br><span style="font-size:9px;opacity:.6">Çarşamba</span></button>
+  <button class="day-btn" onclick="switchDay(2)">Gün C<br><span style="font-size:9px;opacity:.6">Cuma</span></button>
+  <button class="day-btn" onclick="switchDay(3)">📈 Plan</button>
+</div>
+
+
+<!-- ══════════ GÜN A ══════════ -->
+<div class="panel active" id="p0">
+  <div class="day-head">
+    <div>
+      <h2><em>A</em> — İTME + SQUAT</h2>
+      <p>Pazartesi · Göğüs · Triceps · Squat · Core</p>
+      <div class="day-tags">
+        <span class="dtag dtag-red">Göğüs</span>
+        <span class="dtag dtag-green">Triceps</span>
+        <span class="dtag dtag-purple">Squat</span>
+      </div>
+    </div>
+    <div class="dur-box"><span class="db">65</span><span class="ds">dakika</span></div>
+  </div>
+
+  <div class="sec-label">Isınma (5 dk)</div>
+  <div class="warmup-grid">
+    <div class="wi"><span class="icon">🔄</span><div>Kol çevirme<span>30 sn öne-arkaya</span></div></div>
+    <div class="wi"><span class="icon">🏋️</span><div>Boş bar bench<span>15 tekrar ısınma</span></div></div>
+    <div class="wi"><span class="icon">🦵</span><div>Yürüyüş lunge<span>10 adım aktive</span></div></div>
+    <div class="wi"><span class="icon">🧘</span><div>Hip circle<span>10 tekrar her yön</span></div></div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-upper">ÜST VÜCUT — 55 dk</span><div class="bd-line"></div></div>
+  <div class="sec-label">Ana Antrenman</div>
+  <div class="ex-list">
+
+    <div class="ex-card stripe-red" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Barbell Bench Press">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="8" y="40" width="64" height="7" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="14" y="47" width="5" height="12" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="61" y="47" width="5" height="12" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="6" y="22" width="68" height="4" rx="2" fill="#44445a"/>
+            <rect x="4" y="19" width="9" height="10" rx="2" fill="#f03" opacity=".7"/>
+            <rect x="67" y="19" width="9" height="10" rx="2" fill="#f03" opacity=".7"/>
+            <ellipse cx="40" cy="38" rx="22" ry="5" fill="#1a1a30" stroke="#f03" stroke-width="1.5"/>
+            <circle cx="66" cy="37" r="6" fill="#1a1a30" stroke="#f03" stroke-width="1.5"/>
+            <line x1="30" y1="35" x2="24" y2="24" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="35" x2="56" y2="24" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Barbell Bench Press</div>
+          <div class="ex-weight" data-exercise="bench" id="w-bench">⚖️ 25 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">4 Set</span><span class="chip">8–10</span><span class="chip">90 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv" data-sets="bench">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv" data-reps="bench">8</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">90sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="bench">25kg</span><span class="dl">Ağırlık</span></div>
+        </div>
+        <div class="set-logger" data-log="bench">
+          <div class="sl-title">Set Takibi</div>
+          <div class="sl-rows" id="log-bench"></div>
+        </div>
+        <div class="ex-note"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Bench'e uzan, gözlerin barın tam altında olsun. Ayaklar yere tam bassın.<br>
+2. Kürek kemiklerini birbirine doğru sıkıştır ve bench'e gömülür gibi bastır — bu pozisyon boyunca bozulmamalı.<br>
+3. Belde hafif doğal kemer oluşsun, ama abartma. Sırt bench'ten tamamen kalkarsa yanlış.<br>
+4. Barı omuz genişliğinden biraz daha geniş tut. Başparmak barın etrafını sarsın (intihar tutuş değil).<br>
+5. Barı kafesten çıkarırken yardım al ya da dikkatli çıkar. Kollar tam uzanmış olsun.<br>
+6. Nefes al ve barı kontrollü olarak alt göğüse (meme ucu hizası) indir. İniş 2–3 saniye sürsün.<br>
+7. Göğse değince 1 saniye bekle, sonra güçlü şekilde itin. Nefesi iterken ver.<br>
+8. Dirseklerin yönü: ne tamamen yana (omuz yaralanması) ne tamamen içe — yaklaşık 60–70° açıda olsun.<br><br>
+<strong>Sık hata:</strong> Bar boyuna veya üst göğse inmesi, bileklerin geriye kırılması, ayakların yere basmayı kesmesi.</div>
+        <div class="mtags"><span class="mtag p">Pectoralis Major</span><span class="mtag p">Anterior Deltoid</span><span class="mtag">Triceps</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-red" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Dumbbell İncline Press 30°">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="10" y="34" width="52" height="7" rx="3" transform="rotate(-18 10 34)" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="10" y="41" width="5" height="14" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="8" y="14" width="64" height="4" rx="2" fill="#44445a"/>
+            <rect x="5" y="11" width="8" height="10" rx="2" fill="#f03" opacity=".7"/>
+            <rect x="67" y="11" width="8" height="10" rx="2" fill="#f03" opacity=".7"/>
+            <ellipse cx="38" cy="34" rx="20" ry="5" fill="#1a1a30" stroke="#f03" stroke-width="1.5" transform="rotate(-18 38 34)"/>
+            <circle cx="60" cy="28" r="6" fill="#1a1a30" stroke="#f03" stroke-width="1.5"/>
+            <line x1="28" y1="28" x2="22" y2="16" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="46" y1="24" x2="52" y2="16" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Dumbbell İncline Press 30°</div>
+          <div class="ex-weight" data-exercise="incline" id="w-incline">⚖️ 8 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">10–12</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="incline">8kg</span><span class="dl">DB her el</span></div>
+        </div>
+        <div class="set-logger" data-log="incline"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-incline"></div></div>
+        <div class="ex-note"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Banko tam 30° açıya getir — daha dik olursa omuz, daha yatık olursa normal göğüs çalışır.<br>
+2. Dumbbell'leri dizlerinin üstüne koy, oturur gibi yap ve sırt üstü yatarken dizleri kullanarak dumbbelleri kaldır.<br>
+3. Kürek kemiklerini bench'e bastır, aynı bench press pozisyonu.<br>
+4. Dumbbell'ler göğüs hizasında, dirsekler yaklaşık 75° açıda başlangıç pozisyonu.<br>
+5. Kontrollü olarak aşağı indir — göğsünün üst kısmına yakın hissetmelisin gerilimi.<br>
+6. İterken dumbbell'leri birbirine doğru hafifçe sıkıştırır gibi it — bu iç göğsü aktive eder.<br>
+7. Tepede dumbbell'ler birbirine değmesin, küçük mesafe kalsın.<br><br>
+<strong>Sık hata:</strong> Bankoyu çok dik yapmak (omuz egzersizine döner), dumbbell'leri çok geniş tutmak, kürek kemiklerini bırakmak.</div>
+        <div class="mtags"><span class="mtag p">Üst Pectoralis</span><span class="mtag p">Anterior Deltoid</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-red" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Triceps Rope Pushdown">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="32" y="4" width="16" height="10" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="40" y1="14" x2="40" y2="26" stroke="#44445a" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="40" y1="26" x2="32" y2="32" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="26" x2="48" y2="32" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="40" y2="50" stroke="#f03" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="14" r="6" fill="#1a1a30" stroke="#f03" stroke-width="1.5"/>
+            <line x1="40" y1="24" x2="32" y2="32" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="24" x2="48" y2="32" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="32" y1="32" x2="30" y2="46" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="48" y1="32" x2="50" y2="46" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="50" x2="34" y2="62" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="50" x2="46" y2="62" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Triceps Rope Pushdown</div>
+          <div class="ex-weight" data-exercise="triceps_push" id="w-triceps_push">⚖️ 10 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="triceps_push">10kg</span><span class="dl">Kablo</span></div>
+        </div>
+        <div class="set-logger" data-log="triceps_push"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-triceps_push"></div></div>
+        <div class="ex-note"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Kablo makinesine ip (rope) attachment tak, tutacağı üst konuma getir.<br>
+2. İpi iki elinle tut, avuçlar birbirine bakacak şekilde (nötr tutuş).<br>
+3. Dirseklerini vücuduna yapıştır ve boyunca hareket boyunca asla ayrılmasın — bu en kritik nokta.<br>
+4. Hafifçe öne eğil, bu dirseklerin sabit kalmasını kolaylaştırır.<br>
+5. İpi aşağı doğru it, sadece önkol hareket etmeli.<br>
+6. En alt noktada ipin iki ucunu dışa doğru aç (ters V şekli) ve 1 saniye sıkıştır.<br>
+7. Kontrollü olarak yukarı döndür, dirsekler hâlâ vücuda yapışık.<br><br>
+<strong>Sık hata:</strong> Dirseklerin öne gelmesi (yük omza kaçar), vücudu sallamak, ipi tam aşağı indirmemek.</div>
+        <div class="mtags"><span class="mtag p">Triceps Lateral Head</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-lower">ALT VÜCUT + CORE — 20 dk</span><div class="bd-line"></div></div>
+  <div class="ex-list">
+
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Barbell Back Squat">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="6" y="18" width="68" height="4" rx="2" fill="#44445a"/>
+            <rect x="4" y="15" width="8" height="10" rx="2" fill="#9b59ff" opacity=".7"/>
+            <rect x="68" y="15" width="8" height="10" rx="2" fill="#9b59ff" opacity=".7"/>
+            <line x1="40" y1="22" x2="36" y2="44" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="16" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="40" y1="26" x2="24" y2="22" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="26" x2="56" y2="22" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36" y1="44" x2="26" y2="54" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="26" y1="54" x2="22" y2="62" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36" y1="44" x2="46" y2="54" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="46" y1="54" x2="50" y2="62" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Barbell Back Squat</div>
+          <div class="ex-weight" data-exercise="squat" id="w-squat">⚖️ BW/Goblet</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">8–10</span><span class="chip">90 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">8–10</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">90sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="squat">BW</span><span class="dl">Ağırlık</span></div>
+        </div>
+        <div class="set-logger" data-log="squat"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-squat"></div></div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. İlk 2 hafta: Goblet squat yap (bir dumbbell'i göğsünde tut) veya boş bar. Form önce.<br>
+2. Bar'ı squat rack'e omuz hizasına koy. Bar'ın altına gir, trapezin üstüne (orta sırt) oturt.<br>
+3. Ayakları omuz genişliğinde aç, ayak parmakları hafifçe dışa baksın (15–30°).<br>
+4. Derin nefes al, karnını ve core'unu sık — karın içine hava dolduruyormuş gibi.<br>
+5. Kalçayı geriye ve aşağıya doğru gönder — sanki arkanda bir sandalyeye oturacaksın.<br>
+6. Dizler ayak parmakların yönünde gitsin, içe çökmesIn.<br>
+7. Uyluk yere paralel olana kadar ya da biraz daha aşağıya in.<br>
+8. Topuklar yerden kalkmasın — kalkarsa topuklara plaka koy ya da mobilite çalış.<br>
+9. Güçlü şekilde itin, kalça önce yukarı gelmesin (sabah goodmorning hatası).<br><br>
+<strong>Sık hata:</strong> Topukların kalkması, dizlerin içe çökmesi, öne kapanmak, sırtın yuvarlaklaşması.</div>
+        <div class="mtags"><span class="mtag pp">Quadriceps ★</span><span class="mtag pp">Glutes</span><span class="mtag">Core</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Plank (Ön + Yan)">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="8" y1="52" x2="72" y2="52" stroke="#33335a" stroke-width="1.5"/>
+            <rect x="16" y="38" width="46" height="10" rx="4" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <circle cx="68" cy="43" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <rect x="10" y="46" width="12" height="6" rx="2" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <rect x="28" y="46" width="12" height="6" rx="2" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <line x1="16" y1="37" x2="62" y2="37" stroke="#ffd700" stroke-width="1" stroke-dasharray="3,2" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Plank (Ön + Yan)</div>
+          <div class="ex-weight" style="background:rgba(0,207,255,.1);border-color:rgba(0,207,255,.25);color:var(--cyan);">⏱️ 30–45 sn</div>
+          <div class="ex-chips"><span class="chip chip-green">3 Set</span><span class="chip">Ön+2 Yan</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">30–45</span><span class="dl">Saniye</span></div>
+          <div class="dstat"><span class="dv">45sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv">2+1</span><span class="dl">Ön+Yan</span></div>
+        </div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+<strong>Ön Plank:</strong><br>
+1. Dirsekler omuzların tam altında, önkol yerde.<br>
+2. Ayak parmakları yerde, vücut baştan topuğa düz bir çizgi oluşturmalı.<br>
+3. Kalça ne yukarı (çadır pozisyonu) ne aşağı (bel sarkması) — tam orta.<br>
+4. Karın içine çek, nefes almayı bırakma, düzenli nefes al-ver.<br>
+5. Gözler yere bakıyor, boyun nötr.<br><br>
+<strong>Yan Plank:</strong><br>
+1. Bir dirseğin üstünde, ayaklar üst üste ya da biri önde.<br>
+2. Kalça yerden kalkık, gövde düz çizgi.<br>
+3. Üst eli kalçaya koy ya da yukarı uzat.<br><br>
+<strong>Sık hata:</strong> Nefesi tutmak, kalçanın düşmesi, boynu yukarı kaldırmak.</div>
+        <div class="mtags"><span class="mtag pc">Transverse Abdominis</span><span class="mtag pc">Rectus Abdominis</span></div>
+      </div>
+    </div>
+
+    <!-- Dumbbell Pullover — serratus + göğüs alt -->
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Dumbbell Pullover">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="8" y1="44" x2="72" y2="44" stroke="#33335a" stroke-width="1.5"/>
+            <rect x="22" y="32" width="36" height="10" rx="4" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <circle cx="62" cy="36" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <!-- arms extended overhead -->
+            <line x1="36" y1="32" x2="28" y2="14" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="44" y1="32" x2="52" y2="14" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- dumbbell overhead -->
+            <rect x="24" y="6" width="32" height="9" rx="3" fill="#00cfff" opacity=".5"/>
+            <rect x="20" y="7" width="8" height="7" rx="2" fill="#00cfff" opacity=".3"/>
+            <rect x="52" y="7" width="8" height="7" rx="2" fill="#00cfff" opacity=".3"/>
+            <!-- arc hint -->
+            <path d="M28 32 Q20 20 28 10" stroke="#00cfff" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="2,2"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Dumbbell Pullover</div>
+          <div class="ex-weight" data-exercise="pullover" id="w-pullover">⚖️ 8 kg</div>
+          <div class="ex-chips"><span class="chip chip-cyan">3 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span><span class="chip chip-cyan">Serratus + Göğüs ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="pullover">8kg</span><span class="dl">DB</span></div>
+        </div>
+        <div class="set-logger" data-log="pullover"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-pullover"></div></div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Bench'e enlemesine uzan — sadece üst sırt ve omuzlar bench üzerinde, kalça aşağıda havada.<br>
+2. Bir dumbbell'i iki elinle tut — üst plakadan, avuçlar plakayı sarar. Kollar göğsün üzerinde uzanmış başlangıç.<br>
+3. Derin nefes al, core'u sık, kalçayı hafifçe aşağı bırak — bu göğüs kafesini açar.<br>
+4. Kolları yavaşça başın arkasına ve aşağıya doğru indir — dirsekler hafif bükülü, asla tam düz değil.<br>
+5. Göğüs yanlarında ve altında gerilimi hisset — dumbbell'i yere paralel hizaya kadar indir.<br>
+6. Serratus'u sıkarak kolları başlangıç pozisyonuna geri getir — göğsün üzerine değil, tam başlangıca.<br><br>
+<strong>Neden serratus punch'tan üstün:</strong> Dumbbell pullover kasın tam hareket açısında gerçek yük altında çalışmasını sağlar. Serratus punch ise yalnızca vücut ağırlığıyla minimal uyaran verir. Pullover'da hem serratus anterior hem göğüs alt kısmı hem de lat'ın üst bölümü aynı anda çalışır.<br><br>
+<strong>Sık hata:</strong> Kolları tamamen düz tutmak (dirsek zorlanır), çok ağır başlamak, kalçayı yukarı kaldırmak (göğüs kafesini kapatır).</div>
+        <div class="mtags"><span class="mtag pc">Serratus Anterior ★★</span><span class="mtag p">Pectoralis Major (Alt)</span><span class="mtag pc">Latissimus (Üst)</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /p0 -->
+
+
+<!-- ══════════ GÜN B ══════════ -->
+<div class="panel" id="p1">
+  <div class="day-head">
+    <div>
+      <h2><em>B</em> — ÇEKME + RDL</h2>
+      <p>Çarşamba · Sırt · Biceps · RDL · Core</p>
+      <div class="day-tags">
+        <span class="dtag dtag-cyan">Sırt</span>
+        <span class="dtag dtag-green">Biceps</span>
+        <span class="dtag dtag-purple">RDL</span>
+        <span class="dtag dtag-cyan">Core</span>
+      </div>
+    </div>
+    <div class="dur-box"><span class="db">80</span><span class="ds">dakika</span></div>
+  </div>
+
+  <div class="sec-label">Isınma (5 dk)</div>
+  <div class="warmup-grid">
+    <div class="wi"><span class="icon">🎯</span><div>Band face pull<span>20 tekrar arka omuz</span></div></div>
+    <div class="wi"><span class="icon">🏋️</span><div>Hafif bent-over row<span>15 tekrar ısıt</span></div></div>
+    <div class="wi"><span class="icon">🦵</span><div>Glute bridge<span>15 tekrar aktive</span></div></div>
+    <div class="wi"><span class="icon">🔄</span><div>Cat-cow stretch<span>10 tekrar sırt</span></div></div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-upper">ÜST VÜCUT — 60 dk</span><div class="bd-line"></div></div>
+  <div class="sec-label">Ana Antrenman</div>
+  <div class="ex-list">
+
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Lat Pulldown (Geniş Tutuş)">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="8" y="6" width="64" height="5" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="14" y="22" width="52" height="5" rx="2" fill="#00cfff" opacity=".5"/>
+            <line x1="16" y1="11" x2="16" y2="22" stroke="#44445a" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="64" y1="11" x2="64" y2="22" stroke="#44445a" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="40" y1="26" x2="40" y2="50" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="20" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <rect x="26" y="50" width="28" height="6" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="36" y1="56" x2="30" y2="62" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="56" x2="50" y2="62" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="28" x2="18" y2="24" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="28" x2="62" y2="24" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Lat Pulldown (Geniş Tutuş)</div>
+          <div class="ex-weight" data-exercise="lat" id="w-lat">⚖️ 30 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">4 Set</span><span class="chip">8–10</span><span class="chip">90 sn</span><span class="chip chip-orange">V-şekli ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">4</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">8–10</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">90sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="lat">30kg</span><span class="dl">Kablo</span></div>
+        </div>
+        <div class="set-logger" data-log="lat"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-lat"></div></div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Barı omuz genişliğinden daha geniş tut — geniş tutuş V-şekli yaratır.<br>
+2. Otur, diz yastığını uylukların üstüne sıkıştır. Bu vücudun yukarı gitmesini engeller.<br>
+3. Göğsünü hafifçe öne ve yukarı doğru çıkar — bu pozisyonu çekim boyunca koru.<br>
+4. Çekmeden önce omuzları aşağı-geriye doğru çek. Kulaklar omuzlardan uzaklaşsın.<br>
+5. Barı çene altına değil, göğsün üst kısmına doğru çek.<br>
+6. Çekerken dirseklerin yere doğru gittiğini hayal et — "dirseklerimi cebime koyuyorum" düşüncesi işe yarar.<br>
+7. En alt noktada 1 saniye kürek kemiklerini sıkıştır.<br>
+8. Kontrollü olarak başlangıca dön, kolların tamamen uzansın — bu gerim önemli.<br><br>
+<strong>Sık hata:</strong> Öne çok fazla yaslanmak, barı boyuna çekmek, momentum kullanmak, omuzların kulak hizasına çıkması.</div>
+        <div class="mtags"><span class="mtag pc">Latissimus Dorsi ★</span><span class="mtag">Biceps</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Seated Cable Row">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="4" y="24" width="14" height="16" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <circle cx="11" cy="32" r="4" fill="#00cfff" opacity=".4"/>
+            <line x1="18" y1="32" x2="38" y2="36" stroke="#44445a" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="50" y1="22" x2="44" y2="46" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="52" cy="16" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <rect x="38" y="46" width="26" height="6" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="42" y1="52" x2="30" y2="58" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="60" y1="52" x2="68" y2="58" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="48" y1="30" x2="28" y2="34" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="28" y1="34" x2="18" y2="32" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Seated Cable Row</div>
+          <div class="ex-weight" data-exercise="row" id="w-row">⚖️ 25 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">10–12</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="row">25kg</span><span class="dl">Kablo</span></div>
+        </div>
+        <div class="set-logger" data-log="row"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-row"></div></div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Otur, ayaklar platform üzerinde tam bassın. Dizler hafif bükülü — asla kilitli değil.<br>
+2. Nötr tutacağı (V-bar) al, kollar uzanmış, sırt düz başlangıç.<br>
+3. Harekete omuzları geriye çekerek başla — kolları bükmeden önce omuz önce geri gitmeli.<br>
+4. Sonra dirsekleri geriye çek, göbek hizasına doğru — tutacak göbek hizasına gelsin.<br>
+5. Son noktada kürek kemiklerini tam birleştir ve 1 saniye tut.<br>
+6. Kontrollü olarak öne dön — ama öne eğilme, sadece kollar uzansın.<br>
+7. Gövde dik kalmalı, öne-arkaya sallanma olmamalı.<br><br>
+<strong>Sık hata:</strong> Gövdeyi sallayarak momentum kullanmak, öne kapanmak, kürek kemiklerini tam sıkıştırmamak.</div>
+        <div class="mtags"><span class="mtag pc">Rhomboids</span><span class="mtag pc">Mid Trapezius</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-orange" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Face Pull">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="60" y="20" width="14" height="16" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <circle cx="67" cy="28" r="4" fill="#ff6b2b" opacity=".4"/>
+            <line x1="60" y1="28" x2="48" y2="28" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+            <line x1="48" y1="28" x2="44" y2="22" stroke="#ffd700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="48" y1="28" x2="44" y2="34" stroke="#ffd700" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="30" y1="18" x2="30" y2="48" stroke="#ff6b2b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="30" cy="12" r="6" fill="#1a1a30" stroke="#ff6b2b" stroke-width="1.5"/>
+            <line x1="30" y1="22" x2="40" y2="18" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="18" x2="44" y2="24" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="26" x2="40" y2="30" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="30" x2="44" y2="32" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="48" x2="24" y2="60" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="48" x2="36" y2="60" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Face Pull</div>
+          <div class="ex-weight" data-exercise="facepull" id="w-facepull">⚖️ 8 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">15–20</span><span class="chip">60 sn</span><span class="chip chip-orange">ZORUNLU ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">15–20</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="facepull">8kg</span><span class="dl">Hafif!</span></div>
+        </div>
+        <div class="set-logger" data-log="facepull"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-facepull"></div></div>
+        <div class="ex-note no"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Kablo makinesine ip tak, tutacağı göz hizasına getir.<br>
+2. İpin iki ucunu avuçlar aşağı bakacak şekilde tut.<br>
+3. Birkaç adım geri çekil, hafif öne eğim, kollar uzanmış başlangıç.<br>
+4. İpi yüzüne doğru çek — alın ya da kulak hizasına.<br>
+5. Çekerken dirsekler omuz hizasında ya da biraz yukarıda olsun — asla aşağıda değil.<br>
+6. En son noktada elleri dışa döndür (external rotation) — başparmaklar arkaya baksın.<br>
+7. 1 saniye tut, sonra kontrollü uzat.<br>
+8. Ağırlık çok hafif olsun — bu bir güç hareketi değil, düzeltici hareket.<br><br>
+<strong>Neden zorunlu:</strong> Bench press ön omzu, face pull arka omzu çalıştırır. Bu denge olmadan rotator cuff zamanla zarar görür. Omuz ağrısının en büyük önleyicisi bu harekettir.</div>
+        <div class="mtags"><span class="mtag po">Posterior Deltoid ★</span><span class="mtag po">External Rotators</span></div>
+      </div>
+    </div>
+
+    <!-- Reverse Cable Flye — arka omuz -->
+    <div class="ex-card stripe-orange" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Reverse Cable Flye">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="2" y="20" width="10" height="14" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <circle cx="7" cy="27" r="4" fill="#ff6b2b" opacity=".4"/>
+            <rect x="68" y="20" width="10" height="14" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <circle cx="73" cy="27" r="4" fill="#ff6b2b" opacity=".4"/>
+            <line x1="12" y1="27" x2="36" y2="32" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="68" y1="27" x2="44" y2="32" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="40" y1="20" x2="40" y2="50" stroke="#ff6b2b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="14" r="6" fill="#1a1a30" stroke="#ff6b2b" stroke-width="1.5"/>
+            <line x1="40" y1="50" x2="33" y2="62" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="50" x2="47" y2="62" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="28" x2="16" y2="20" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="28" x2="64" y2="20" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Reverse Cable Flye</div>
+          <div class="ex-weight" data-exercise="rev_flye" id="w-rev_flye">⚖️ 5 kg</div>
+          <div class="ex-chips"><span class="chip chip-orange">3 Set</span><span class="chip">15–20</span><span class="chip">60 sn</span><span class="chip chip-orange">Arka Omuz ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">15–20</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="rev_flye">5kg</span><span class="dl">Her Taraf</span></div>
+        </div>
+        <div class="set-logger" data-log="rev_flye"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-rev_flye"></div></div>
+        <div class="ex-note no"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Kablo makinesiyle karşılıklı dur — sol kablo sağ elle, sağ kablo sol elle tutulacak (çapraz tutuş).<br>
+2. Tutacakları göğüs hizasına getir. Hafifçe öne eğil (yaklaşık 20–30°), bu pozisyon boyunca sabit kalsın.<br>
+3. Kollar önde başlangıç — dirsekler hafif bükülü, asla tam düz değil.<br>
+4. Kolları yanlara ve geriye doğru aç, kürek kemiklerini birbirine doğru sıkıştır.<br>
+5. En geniş noktada 1–2 saniye tut — arka omuzda yanma hissedeceksin.<br>
+6. 3 saniye sayarak kontrollü öne dön.<br>
+7. Ağırlık çok hafif olsun — posterior deltoid küçük bir kastır, ego bırak.<br><br>
+<strong>Neden kritik:</strong> Bench press + military press ön omzu dominant yapar. Reverse flye olmadan arka omuz zayıf kalır, bu hem omuz yaralanmasına zemin hazırlar hem de arkadan bakışta V şeklini bozar.</div>
+        <div class="mtags"><span class="mtag po">Posterior Deltoid ★★</span><span class="mtag po">Rhomboids</span><span class="mtag po">Trapez Alt</span></div>
+      </div>
+    </div>
+
+    <!-- Hammer Curl — brachialis -->
+    <div class="ex-card stripe-green" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Hammer Curl">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="40" y1="16" x2="40" y2="46" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="10" r="6" fill="#1a1a30" stroke="#00e676" stroke-width="1.5"/>
+            <line x1="40" y1="46" x2="33" y2="60" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="46" x2="47" y2="60" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="22" x2="28" y2="32" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="28" y1="32" x2="26" y2="20" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="22" y="16" width="8" height="14" rx="3" fill="#00e676" opacity=".5"/>
+            <line x1="40" y1="22" x2="52" y2="32" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="52" y1="32" x2="54" y2="20" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="50" y="16" width="8" height="14" rx="3" fill="#00e676" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Hammer Curl</div>
+          <div class="ex-weight" data-exercise="hammer" id="w-hammer">⚖️ 10 kg</div>
+          <div class="ex-chips"><span class="chip chip-green">3 Set</span><span class="chip">10–12</span><span class="chip">60 sn</span><span class="chip chip-green">Kol Kalınlığı ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="hammer">10kg</span><span class="dl">Her El</span></div>
+        </div>
+        <div class="set-logger" data-log="hammer"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-hammer"></div></div>
+        <div class="ex-note ng"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Ayakta dur, iki dumbbell'i yanında tut — avuçlar birbirine bakıyor (nötr tutuş), başparmak yukarıda.<br>
+2. Dirsekleri vücuda yapıştır, bu pozisyon boyunca hareket etmemeli.<br>
+3. Her iki kolu aynı anda ya da sırayla kaldır — başparmak yukarıya bakan pozisyon hiç değişmemeli.<br>
+4. Üstte 1 saniye sıkıştır, 2–3 saniye sayarak kontrollü indir.<br>
+5. Alt noktada kollar tam uzansın.<br><br>
+<strong>Neden normal curl'den farklı:</strong> Nötr tutuş brachialis ve brachioradialis'i aktive eder. Bu kaslar biceps'in altında ve yanında — bunlar gelişince kolun her açıdan dolup kalınlaştığı görülür. Sadece biceps çalıştırmak kolun önden görüntüsünü geliştirir; hammer curl kolun tüm çevresini geliştirir.</div>
+        <div class="mtags"><span class="mtag pg">Brachialis ★★</span><span class="mtag pg">Biceps Brachii</span><span class="mtag pg">Brachioradialis</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-green" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Barbell Curl">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="40" y1="16" x2="40" y2="46" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="10" r="6" fill="#1a1a30" stroke="#00e676" stroke-width="1.5"/>
+            <line x1="40" y1="46" x2="33" y2="60" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="46" x2="47" y2="60" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="28" y2="32" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="52" y2="32" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="28" y1="32" x2="24" y2="20" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="52" y1="32" x2="56" y2="20" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <rect x="20" y="16" width="40" height="5" rx="2" fill="#44445a"/>
+            <rect x="16" y="14" width="7" height="9" rx="2" fill="#00e676" opacity=".6"/>
+            <rect x="57" y="14" width="7" height="9" rx="2" fill="#00e676" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">EZ Bar Curl</div>
+          <div class="ex-weight" data-exercise="curl" id="w-curl">⚖️ 15 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">4 Set</span><span class="chip">8–10</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">4</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">8–10</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="curl">15kg</span><span class="dl">Bar</span></div>
+        </div>
+        <div class="set-logger" data-log="curl"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-curl"></div></div>
+        <div class="ex-note ng"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Ayaklar omuz genişliğinde, barı omuz genişliğinde ya da biraz daha dar tut — supine tutuş (avuçlar yukarı).<br>
+2. Dirsekleri vücuduna yapıştır ve hareket boyunca asla ileri gelmemeli.<br>
+3. Barı aşağıda tam uzat — kollar neredeyse düz, ama kilit atma.<br>
+4. Nefes al, barı kontrollü kaldır — sadece önkol hareket eder.<br>
+5. Üst noktada barı göğse doğru sıkıştır, 1 saniye maksimum kasılma.<br>
+6. 2–3 saniye sayarak kontrollü indir — iniş aşaması büyüme için en az kaldırma kadar önemli.<br>
+7. Alt noktada kollar tam uzansın — bu gerim biceps büyümesi için kritik.<br><br>
+<strong>Sık hata:</strong> Dirseklerin öne gelmesi (yük omza kaçar), momentum ile sallamak, tam aşağı indirmemek, üstte tam sıkıştırmamak.</div>
+        <div class="mtags"><span class="mtag pg">Biceps Brachii ★</span><span class="mtag pg">Brachialis</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-green" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="21s — Biceps Finisher">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="40" y1="16" x2="40" y2="46" stroke="#00e676" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="10" r="6" fill="#1a1a30" stroke="#00e676" stroke-width="1.5"/>
+            <line x1="40" y1="46" x2="33" y2="58" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="46" x2="47" y2="58" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="28" y2="28" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="52" y2="28" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="28" y1="28" x2="26" y2="22" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <line x1="52" y1="28" x2="54" y2="22" stroke="#00e676" stroke-width="2" stroke-linecap="round"/>
+            <rect x="22" y="18" width="36" height="5" rx="2" fill="#44445a"/>
+            <rect x="18" y="16" width="7" height="9" rx="2" fill="#00e676" opacity=".6"/>
+            <rect x="55" y="16" width="7" height="9" rx="2" fill="#00e676" opacity=".6"/>
+            <text x="9" y="44" font-family="monospace" font-size="7" fill="#f03" opacity=".9">7</text>
+            <text x="9" y="32" font-family="monospace" font-size="7" fill="#ff6b2b" opacity=".9">7</text>
+            <text x="9" y="20" font-family="monospace" font-size="7" fill="#00e676" opacity=".9">7</text>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">21s — Biceps Finisher</div>
+          <div class="ex-weight" data-exercise="21s" id="w-21s">⚖️ 10 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">2 Set</span><span class="chip">7+7+7</span><span class="chip chip-green">Yakacak ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">7</span><span class="dl">Alt Yarım</span></div>
+          <div class="dstat"><span class="dv">7</span><span class="dl">Üst Yarım</span></div>
+          <div class="dstat"><span class="dv">7</span><span class="dl">Tam ROM</span></div>
+          <div class="dstat"><span class="dv">=21</span><span class="dl">Toplam</span></div>
+        </div>
+        <div class="set-logger" data-log="21s_b"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-21s_b"></div></div>
+        <div class="ex-note ng"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+<strong>7 Alt Yarım:</strong> Barı aşağıda tut, sadece hareketin alt yarısını yap — tam aşağıdan orta noktaya (kollar 90°). 7 tekrar.<br><br>
+<strong>7 Üst Yarım:</strong> Orta noktadan (90°) tam yukarıya çık ve geri orta noktaya in. 7 tekrar. Aşağıya inme.<br><br>
+<strong>7 Tam Hareket:</strong> Tam aşağıdan tam yukarıya, 7 tam tekrar.<br><br>
+Üç bölüm arasında dinlenme yok — hepsi tek set sayılır. Sonra normal dinlenme.<br><br>
+<strong>Ağırlık:</strong> Normal curl ağırlığından %20–30 daha hafif al. Görünürde hafif gelecek ama 21. tekrarda kolların yanıyor olacak.</div>
+        <div class="mtags"><span class="mtag pg">Biceps (tam ROM) ★</span></div>
+      </div>
+    </div>
+
+    <!-- RDL üst bloğa taşındı -->
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Romanian Deadlift (RDL)">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="24" y="46" width="40" height="4" rx="2" fill="#44445a"/>
+            <rect x="21" y="44" width="7" height="8" rx="2" fill="#9b59ff" opacity=".7"/>
+            <rect x="60" y="44" width="7" height="8" rx="2" fill="#9b59ff" opacity=".7"/>
+            <line x1="44" y1="46" x2="52" y2="20" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="54" cy="14" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="50" y1="28" x2="44" y2="46" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="28" x2="54" y2="46" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="46" x2="38" y2="54" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="38" y1="54" x2="34" y2="62" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="46" x2="48" y2="54" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="48" y1="54" x2="50" y2="62" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Romanian Deadlift (RDL)</div>
+          <div class="ex-weight" data-exercise="rdl" id="w-rdl">⚖️ 20 kg</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">10–12</span><span class="chip">75 sn</span><span class="chip chip-purple">Hip Hinge ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="rdl">20kg</span><span class="dl">Bar</span></div>
+        </div>
+        <div class="set-logger" data-log="rdl"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-rdl"></div></div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Barı squat rack'ten al ya da yerden kaldır, kalça genişliğinde ayak açıklığı.<br>
+2. Bar bacaklarına çok yakın duracak — tüm hareket boyunca bacağa değecek kadar yakın.<br>
+3. Derin nefes al, core'u sık, kürek kemiklerini birleştir — bu pozisyon bozulmamalı.<br>
+4. Kalçayı geriye doğru it (sanki arkandaki bir duvara dokunacaksın) ve öne eğil.<br>
+5. Sırt düz, neredeyse yere paralel olana kadar in — bacaklarının arkasında hamstring gerimini hisset.<br>
+6. Bar bacaklardan ayrılmasın, bacaklara sürtünerek insin.<br>
+7. Hamstring'de çekiş hissedince dur — herkes farklı bir noktada hisseder, bu kişisel.<br>
+8. Kalçayı öne iterek kalk, sırt hâlâ düz.<br><br>
+<strong>Neden üst bloğa taşındı:</strong> RDL ağır compound harekettir. Yorgun kaslarla yapılırsa form bozulur, sakatlık riski artar. Taze kasla yapılmalı.<br><br>
+<strong>Sık hata:</strong> Sırtı yuvarlaklaştırmak (ciddi sakatlık riski), barı bacaklardan uzaklaştırmak, dizleri aşırı bükmek.</div>
+        <div class="mtags"><span class="mtag pp">Hamstring ★</span><span class="mtag pp">Glutes ★</span></div>
+      </div>
+    </div>
+
+    <!-- Barbell Shrug — trapez -->
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Barbell Shrug">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="40" y1="18" x2="40" y2="50" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="12" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <line x1="40" y1="50" x2="33" y2="62" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="50" x2="47" y2="62" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="22" x2="14" y2="22" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="22" x2="66" y2="22" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="4" y="18" width="12" height="8" rx="2" fill="#00cfff" opacity=".5"/>
+            <rect x="64" y="18" width="12" height="8" rx="2" fill="#00cfff" opacity=".5"/>
+            <rect x="14" y="19" width="52" height="6" rx="2" fill="#44445a"/>
+            <path d="M34 14 Q40 8 46 14 Q40 20 34 14" fill="#00cfff" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Barbell Shrug</div>
+          <div class="ex-weight" data-exercise="shrug" id="w-shrug">⚖️ 40 kg</div>
+          <div class="ex-chips"><span class="chip chip-cyan">4 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span><span class="chip chip-cyan">Trapez ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">4</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="shrug">40kg</span><span class="dl">Bar</span></div>
+        </div>
+        <div class="set-logger" data-log="shrug"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-shrug"></div></div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Barı squat rack'ten ya da yerden al — omuz genişliğinde overhand tutuş (avuçlar sana bakıyor).<br>
+2. Dik dur, kollar tam uzanmış, bar uylukların önünde.<br>
+3. Omuzları doğrudan yukarı kaldır — sanki "bilmiyorum" der gibi. Öne-arkaya döndürme kesinlikle yok.<br>
+4. En üst noktada 2 saniye tut, trapezde sıkışmayı hisset.<br>
+5. Kontrollü olarak tam aşağı indir — omuzlar tam düşsün, gerim büyüme için kritik.<br>
+6. Boyun nötr, çene öne bakıyor.<br><br>
+<strong>Neden dumbbell'den üstün:</strong> Trapez büyük ve güçlü bir kastır — zamanla çok ağır yükler kaldırır. Dumbbell'de ilerleyen haftalarda yük sınırına ulaşırsın. Barbell ile teorik olarak sınırsız ilerleyebilirsin. Ayrıca barbell daha dengeli yük dağılımı sağlar.<br><br>
+<strong>Sık hata:</strong> Omuzları döndürmek (işe yaramaz, zarar verir), tepede beklemeden inmek, boynu öne atmak.</div>
+        <div class="mtags"><span class="mtag pc">Trapezius ★★</span><span class="mtag pc">Levator Scapulae</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-lower">CORE — 10 dk</span><div class="bd-line"></div></div>
+  <div class="ex-list">
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Dead Bug (Core)">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="8" y1="54" x2="72" y2="54" stroke="#33335a" stroke-width="1.5"/>
+            <rect x="22" y="42" width="36" height="10" rx="4" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <circle cx="66" cy="47" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <line x1="36" y1="42" x2="30" y2="30" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="30" x2="18" y2="34" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="42" x2="56" y2="30" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="56" y1="30" x2="68" y2="22" stroke="#00cfff" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Dead Bug (Core)</div>
+          <div class="ex-weight" style="background:rgba(0,207,255,.1);border-color:rgba(0,207,255,.25);color:var(--cyan);">⏱️ 8+8 tekrar</div>
+          <div class="ex-chips"><span class="chip chip-green">3 Set</span><span class="chip">Her Taraf</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">8+8</span><span class="dl">Her Taraf</span></div>
+          <div class="dstat"><span class="dv">45sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv">Yavaş</span><span class="dl">Tempo</span></div>
+        </div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Sırt üstü yat. Kolları tavana uzat, kalçaları ve dizleri 90° bükerek ayakları havaya kaldır — masa pozisyonu.<br>
+2. Bel yere yapışık olmalı — bu pozisyon tüm hareket boyunca bozulmamalı. El ile kontrol et.<br>
+3. Derin nefes al, karnı sık.<br>
+4. Sağ kolu başın üstüne uzatırken aynı anda sol bacağı yere yakın uzat — karşı el-ayak çifti.<br>
+5. Bel yerden kalkmadığı sürece aşağıya in, kalkmaya başlarsa dur o noktada.<br>
+6. Geri dön, diğer tarafı yap: sol kol + sağ bacak.<br>
+7. Her iki taraf 1 tekrar sayılır.<br><br>
+<strong>Neden önemli:</strong> Bu hareket derin core kaslarını (transverse abdominis) çalıştırır. Bu kaslar squat, deadlift, bench press sırasında sırtı korur.</div>
+        <div class="mtags"><span class="mtag pc">Transverse Abdominis ★</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /p1 -->
+
+
+<!-- ══════════ GÜN C ══════════ -->
+<div class="panel" id="p2">
+  <div class="day-head">
+    <div>
+      <h2><em>C</em> — OMUZ + LUNGE</h2>
+      <p>Cuma · Omuz · Triceps · Bacak · Abs</p>
+      <div class="day-tags">
+        <span class="dtag dtag-orange">Omuz</span>
+        <span class="dtag dtag-red">Triceps</span>
+        <span class="dtag dtag-purple">Bacak</span>
+        <span class="dtag dtag-cyan">Abs</span>
+      </div>
+    </div>
+    <div class="dur-box"><span class="db">85</span><span class="ds">dakika</span></div>
+  </div>
+
+  <div class="sec-label">Isınma (5 dk)</div>
+  <div class="warmup-grid">
+    <div class="wi"><span class="icon">🤸</span><div>Dinamik omuz stretch<span>1 dk her yön</span></div></div>
+    <div class="wi"><span class="icon">🎯</span><div>Band lateral raise<span>15 tekrar aktive</span></div></div>
+    <div class="wi"><span class="icon">🦵</span><div>Bodyweight lunge<span>10 adım ısınma</span></div></div>
+    <div class="wi"><span class="icon">🔄</span><div>Torso rotation<span>10 her yön</span></div></div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-upper">ÜST VÜCUT — 55 dk</span><div class="bd-line"></div></div>
+  <div class="sec-label">Ana Antrenman</div>
+  <div class="ex-list">
+
+    <div class="ex-card stripe-orange" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Military Press (Barbell)">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="8" y="8" width="64" height="4" rx="2" fill="#44445a"/>
+            <rect x="5" y="5" width="8" height="10" rx="2" fill="#ff6b2b" opacity=".7"/>
+            <rect x="67" y="5" width="8" height="10" rx="2" fill="#ff6b2b" opacity=".7"/>
+            <line x1="40" y1="20" x2="40" y2="50" stroke="#ff6b2b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="14" r="6" fill="#1a1a30" stroke="#ff6b2b" stroke-width="1.5"/>
+            <line x1="40" y1="50" x2="33" y2="62" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="50" x2="47" y2="62" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="24" x2="22" y2="30" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="30" x2="16" y2="12" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="24" x2="58" y2="30" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="58" y1="30" x2="64" y2="12" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Military Press (Barbell)</div>
+          <div class="ex-weight" data-exercise="ohp" id="w-ohp">⚖️ 20 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">4 Set</span><span class="chip">6–8</span><span class="chip">90 sn</span><span class="chip chip-orange">Omuz ★</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv" data-sets="ohp">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv" data-reps="ohp">6</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">90sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="ohp">20kg</span><span class="dl">Ağırlık</span></div>
+        </div>
+        <div class="set-logger" data-log="ohp"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-ohp"></div></div>
+        <div class="ex-note no"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Bar'ı squat rack'e göğüs hizasına kur. Ayaklar omuz genişliğinde, ayakta dur.<br>
+2. Barı omuz genişliğinde ya da biraz daha geniş tut — parmak eklemlerini barın üstüne koy, bilek düz.<br>
+3. Bar çene önünde, göğüs üstünde başlangıç pozisyonu.<br>
+4. Derin nefes al, core sık, kalça sık — vücut tek parça gibi.<br>
+5. Barı yukarı iterken başını hafifçe geri çek — bar kulak hizasından geçsin.<br>
+6. Bar kulakların üstünü geçince başını tekrar öne getir — tepede bar kulakların tam üstünde olmalı.<br>
+7. Kollar tepede tam uzansın ama dirsek kilitleme.<br>
+8. Kontrollü indir, bar tekrar çene önüne gelsin.<br><br>
+<strong>Sık hata:</strong> Beli aşırı kamburlaştırmak (yük bele kaçar), barı boyunun arkasına almak (omuz yaralanması), diz bükmeyle momentum kullanmak.</div>
+        <div class="mtags"><span class="mtag po">Anterior Deltoid</span><span class="mtag po">Medial Deltoid</span><span class="mtag">Triceps</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-orange" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Arnold Press">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="24" y="44" width="32" height="6" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="40" y1="20" x2="40" y2="44" stroke="#ff6b2b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="14" r="6" fill="#1a1a30" stroke="#ff6b2b" stroke-width="1.5"/>
+            <line x1="36" y1="44" x2="30" y2="44" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="44" x2="50" y2="44" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="44" x2="30" y2="56" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="50" y1="44" x2="50" y2="56" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="22" x2="22" y2="28" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="22" y1="28" x2="20" y2="10" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="22" x2="58" y2="28" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="58" y1="28" x2="60" y2="10" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="14" y="6" width="10" height="6" rx="2" fill="#ff6b2b" opacity=".5"/>
+            <rect x="56" y="6" width="10" height="6" rx="2" fill="#ff6b2b" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Arnold Press</div>
+          <div class="ex-weight" data-exercise="arnold" id="w-arnold">⚖️ 8 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">10–12</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="arnold">8kg</span><span class="dl">DB her el</span></div>
+        </div>
+        <div class="set-logger" data-log="arnold"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-arnold"></div></div>
+        <div class="ex-note no"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Otur, sırt dik, dumbbell'leri omuz hizasında tut — ama avuçlar sana bakıyor (biceps curl pozisyonu).<br>
+2. İtmeye başlarken avuçları dışa doğru döndür — hareketin ortasında avuçlar yana bakıyor.<br>
+3. Tepede avuçlar tamamen dışa dönmüş ve kollar yukarıda uzanmış olmalı — normal shoulder press finali.<br>
+4. İnerken aynı rotasyonu tersine yap: avuçlar dıştan içe döner, alta gelince tekrar sana bakar.<br>
+5. Hareket yavaş ve kontrollü olsun — rotasyon büyümenin anahtarı.<br><br>
+<strong>Neden iyi:</strong> Normal shoulder press'te anterior deltoid ağırlıklı çalışır. Arnold'da rotasyon sayesinde 3 deltoid başının tamamı aktive olur. Daha tam bir omuz egzersizi.</div>
+        <div class="mtags"><span class="mtag po">Anterior Deltoid</span><span class="mtag po">Medial Deltoid</span><span class="mtag po">Posterior Deltoid</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-orange" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Cable Lateral Raise">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="4" y="44" width="10" height="16" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <circle cx="9" cy="44" r="4" fill="#ff6b2b" opacity=".4"/>
+            <line x1="9" y1="40" x2="28" y2="26" stroke="#ffd700" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="40" y1="14" x2="40" y2="44" stroke="#ff6b2b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="8" r="6" fill="#1a1a30" stroke="#ff6b2b" stroke-width="1.5"/>
+            <line x1="40" y1="44" x2="34" y2="60" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="44" x2="46" y2="60" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="14" y2="22" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="20" x2="66" y2="22" stroke="#ff6b2b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="64" y="19" width="8" height="6" rx="2" fill="#ff6b2b" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Cable Lateral Raise</div>
+          <div class="ex-weight" data-exercise="lateral_c" id="w-lateral_c">⚖️ 4 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span><span class="chip chip-orange">Omuz Finisher</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="lateral_c">4kg</span><span class="dl">Tek Kol</span></div>
+        </div>
+        <div class="set-logger" data-log="lateral_c"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-lateral_c"></div></div>
+        <div class="ex-note no"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Gün A'daki cable lateral raise ile aynı teknik — ama bu omuz günü sonunda yapıldığı için kaslar çok daha yorgun olacak.<br>
+2. Tutacağı en alta al, makinenin yanında dur, karşı elle çerçeveden tut.<br>
+3. Kablo vücudun önünden geçerek karşı tarafta tutuluyor.<br>
+4. Omuz hizasına kadar kaldır, 1 saniye tut, 3 saniye kontrollü indir.<br>
+5. Ağırlığı hafif tut — Military + Arnold'dan sonra medial deltoid artık yorgun. Bu son yakmadır.<br>
+6. Formun bozuluyorsa ağırlığı düşür, set sayısını azaltma.<br><br>
+<strong>İpucu:</strong> Bu hareketi her iki omuz günü antrenmanında yapıyor olmak (Gün A ve Gün C) medial deltoidi haftada 2 kez doğrudan çalıştırıyor. NFL omuz genişliği buradan gelir.</div>
+        <div class="mtags"><span class="mtag po">Medial Deltoid ★★</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-red" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Overhead Triceps Extension">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="40" y1="18" x2="40" y2="48" stroke="#f03" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="12" r="6" fill="#1a1a30" stroke="#f03" stroke-width="1.5"/>
+            <line x1="40" y1="48" x2="33" y2="62" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="48" x2="47" y2="62" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="38" y1="22" x2="36" y2="6" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <line x1="42" y1="22" x2="44" y2="6" stroke="#f03" stroke-width="2" stroke-linecap="round"/>
+            <rect x="30" y="18" width="20" height="7" rx="3" fill="#44445a"/>
+            <rect x="26" y="17" width="7" height="9" rx="2" fill="#f03" opacity=".5"/>
+            <rect x="47" y="17" width="7" height="9" rx="2" fill="#f03" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Overhead Triceps Extension</div>
+          <div class="ex-weight" data-exercise="oh_tri" id="w-oh_tri">⚖️ 10 kg</div>
+          <div class="ex-chips"><span class="chip chip-red">3 Set</span><span class="chip">10–12</span><span class="chip">60 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">10–12</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="oh_tri">10kg</span><span class="dl">DB/EZ Bar</span></div>
+        </div>
+        <div class="set-logger" data-log="oh_tri"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-oh_tri"></div></div>
+        <div class="ex-note"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Otur ya da ayakta dur. Bir dumbbell'i iki elinle tut — üst plakadan tut, avuçlar plakayı kavrasın.<br>
+2. Dumbbell'i başın üstüne kaldır, kollar neredeyse tam uzanmış.<br>
+3. Dirsekleri kulak yanında sabit tut — hareket boyunca asla dışa açılmamalı.<br>
+4. Sadece önkol hareket eder — dumbbell'i başın arkasına ve aşağıya doğru indir.<br>
+5. Alt noktada triceps'in tam gerimini hisset — bu uzun bas için kritik.<br>
+6. Dirsekler sabit kalarak dumbbell'i tekrar yukarı it.<br>
+7. Tepede tam uzat ama dirsek kilidi yapma.<br><br>
+<strong>Neden önemli:</strong> Triceps'in en büyük bölümü uzun baştır ve sadece kolun başın üstünde olduğu pozisyonda tam gerilir. Rope pushdown uzun başı çalıştırmaz — bu hareket tamamlayıcı.</div>
+        <div class="mtags"><span class="mtag p">Triceps Long Head ★</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-divider"><div class="bd-line"></div><span class="bd-label bd-lower">ALT VÜCUT + CORE — 35 dk</span><div class="bd-line"></div></div>
+  <div class="ex-list">
+
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Dumbbell Walking Lunge">
+          <svg viewBox="0 0 80 64" fill="none">
+            <line x1="44" y1="14" x2="44" y2="36" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="44" cy="8" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="44" y1="36" x2="38" y2="50" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="38" y1="50" x2="26" y2="54" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="44" y1="36" x2="52" y2="46" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="52" y1="46" x2="58" y2="60" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <rect x="14" y="30" width="7" height="14" rx="3" fill="#44445a"/>
+            <rect x="14" y="28" width="7" height="5" rx="2" fill="#9b59ff" opacity=".5"/>
+            <rect x="60" y="30" width="7" height="14" rx="3" fill="#44445a"/>
+            <rect x="60" y="28" width="7" height="5" rx="2" fill="#9b59ff" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Dumbbell Walking Lunge</div>
+          <div class="ex-weight" data-exercise="lunge" id="w-lunge">⚖️ BW / 5 kg</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">12+12 adım</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12+12</span><span class="dl">Adım</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="lunge">BW</span><span class="dl">Ağırlık</span></div>
+        </div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. İlk 2 hafta: Dumbbell olmadan yap, vücut ağırlığıyla formu öğren.<br>
+2. Dik dur, omuzlar geride, gövde dik — tüm hareket boyunca öne kapanma.<br>
+3. Bir adım öne at — uzun adım, kısa değil.<br>
+4. Ön diz 90° bükülerek aşağı in, ön diz ayak parmağı hizasını geçmesin.<br>
+5. Arka diz yere yaklaşsın ama değmesin — birkaç santim mesafe kalsın.<br>
+6. Ön topuktan güç alarak kalk, diğer adımı at.<br>
+7. 12+12 demek her bacak için 12 adım — toplam 24 adım.<br><br>
+<strong>Dumbbell eklenince:</strong> Dumbbell'leri yanında sallama, sabit tut. Ağırlık merkezi bozulmasın.<br><br>
+<strong>Sık hata:</strong> Öne kapanmak, ön dizin ayak parmağını geçmesi, arka bacağı sürüklemek.</div>
+        <div class="mtags"><span class="mtag pp">Quadriceps</span><span class="mtag pp">Glutes ★</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Leg Press">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="42" y="38" width="32" height="10" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="68" y="12" width="8" height="36" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="6" y="10" width="12" height="46" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="8" y="20" width="8" height="26" rx="2" fill="#9b59ff" opacity=".5"/>
+            <line x1="62" y1="38" x2="68" y2="18" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="68" cy="12" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="58" y1="40" x2="36" y2="26" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="36" y1="26" x2="18" y2="30" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="62" y1="40" x2="40" y2="32" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="32" x2="18" y2="36" stroke="#9b59ff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Leg Press</div>
+          <div class="ex-weight" data-exercise="legpress" id="w-legpress">⚖️ 40 kg</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">12–15</span><span class="chip">75 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">75sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="legpress">40kg</span><span class="dl">Makine</span></div>
+        </div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Makineye otur, sırt ve kalça mindere tam yapışık — hareket boyunca kalkmasın.<br>
+2. Ayakları platforma omuz genişliğinde yerleştir. Ayak yüksekliği: orta-üst için quadriceps, alta yakın için daha fazla quad, üste yakın için hamstring.<br>
+3. Kilitleri aç, platformu hafifçe kenara it.<br>
+4. Kontrollü olarak dizleri göğse doğru bükerek in — dizler ayak parmakları yönünde gitsin, içe çökmesin.<br>
+5. Alt noktada kalça mindere yapışık kalsın — kalkarsa hamstring yetmiyor demektir, ağırlığı azalt.<br>
+6. Topuklardan güç alarak it, dizleri tam kilitleme — biraz bükülü kalsın.<br><br>
+<strong>Ayak pozisyonu değişikliği:</strong> Ayakları yukarıya koyarsan glutes ve hamstring daha fazla çalışır. Aşağıya koyarsan quadriceps daha fazla çalışır.<br><br>
+<strong>Sık hata:</strong> Dizleri tam kilitlemek (eklem zorlanır), kalçanın mindenden kalkması, çok dar ayak açıklığı.</div>
+        <div class="mtags"><span class="mtag pp">Quadriceps ★</span><span class="mtag pp">Glutes</span></div>
+      </div>
+    </div>
+
+    <!-- Leg Extension — yeni eklendi -->
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Leg Extension">
+          <svg viewBox="0 0 80 64" fill="none">
+            <!-- machine seat -->
+            <rect x="34" y="28" width="32" height="12" rx="4" fill="#1e1e38" stroke="#9b59ff" stroke-width="1.5"/>
+            <rect x="58" y="40" width="8" height="20" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <!-- backrest -->
+            <rect x="60" y="10" width="10" height="22" rx="4" fill="#1e1e38" stroke="#9b59ff" stroke-width="1.5"/>
+            <!-- person sitting -->
+            <circle cx="52" cy="22" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="52" y1="28" x2="52" y2="40" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- leg extended -->
+            <line x1="52" y1="40" x2="30" y2="34" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="22" y="30" width="10" height="8" rx="3" fill="#9b59ff" opacity=".5"/>
+            <!-- weight stack hint -->
+            <rect x="6" y="20" width="8" height="30" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="10" y1="24" x2="10" y2="46" stroke="#9b59ff" stroke-width="1" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Leg Extension</div>
+          <div class="ex-weight" data-exercise="leg_ext" id="w-leg_ext">⚖️ 20 kg</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span><span class="chip chip-purple">Quad İzolasyon</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="leg_ext">20kg</span><span class="dl">Makine</span></div>
+        </div>
+        <div class="set-logger" data-log="leg_ext"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-leg_ext"></div></div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Makineye otur, sırt mindere yapışık. Alt bacak yastığı ayak bileklerinin hemen üstünde olsun.<br>
+2. Dizler makinenin pivot noktasıyla hizalı — koltuk pozisyonunu ayarla.<br>
+3. Elleri yan tutacaklara sıkıca tut, kalçayı mindere sabitle.<br>
+4. Kontrollü olarak bacakları tam uzat — tepede 1–2 saniye quadricepsi sıkıştır.<br>
+5. 3 saniye sayarak kontrollü indir, dizler 90° geçmesin.<br>
+6. Tam aşağıya gitme — hafif gerilim kalacak şekilde dur.<br><br>
+<strong>Neden leg press'ten sonra:</strong> Leg press compound harekettir, quadricepsi tam yoramaz. Leg extension izole eder ve kası sonuna kadar çalıştırır.<br><br>
+<strong>Sık hata:</strong> Ağırlığı sallayarak kaldırmak, tepede durmamak, kalçanın mindenden kalkması.</div>
+        <div class="mtags"><span class="mtag pp">Quadriceps ★★</span><span class="mtag pp">Rectus Femoris</span></div>
+      </div>
+    </div>
+
+    <!-- Leg Curl — yeni eklendi -->
+    <div class="ex-card stripe-purple" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Seated Leg Curl">
+          <svg viewBox="0 0 80 64" fill="none">
+            <!-- machine -->
+            <rect x="34" y="28" width="32" height="12" rx="4" fill="#1e1e38" stroke="#9b59ff" stroke-width="1.5"/>
+            <rect x="58" y="40" width="8" height="20" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <rect x="60" y="10" width="10" height="22" rx="4" fill="#1e1e38" stroke="#9b59ff" stroke-width="1.5"/>
+            <!-- person sitting -->
+            <circle cx="52" cy="22" r="6" fill="#1a1a30" stroke="#9b59ff" stroke-width="1.5"/>
+            <line x1="52" y1="28" x2="52" y2="40" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- leg curled down -->
+            <line x1="52" y1="40" x2="42" y2="40" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="42" y1="40" x2="36" y2="54" stroke="#9b59ff" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="28" y="50" width="10" height="8" rx="3" fill="#9b59ff" opacity=".5"/>
+            <!-- weight stack -->
+            <rect x="6" y="20" width="8" height="30" rx="2" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="10" y1="24" x2="10" y2="46" stroke="#9b59ff" stroke-width="1" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Leg Curl (Oturarak)</div>
+          <div class="ex-weight" data-exercise="leg_curl" id="w-leg_curl">⚖️ 20 kg</div>
+          <div class="ex-chips"><span class="chip chip-purple">3 Set</span><span class="chip">12–15</span><span class="chip">60 sn</span><span class="chip chip-purple">Hamstring İzolasyon</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">12–15</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">60sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv" data-kg="leg_curl">20kg</span><span class="dl">Makine</span></div>
+        </div>
+        <div class="set-logger" data-log="leg_curl"><div class="sl-title">Set Takibi</div><div class="sl-rows" id="log-leg_curl"></div></div>
+        <div class="ex-note np"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+1. Makineye otur, üst bacak yastığı uylukların üstüne tam oturmalı — bu çok önemli, kalçanın kalkmasını engeller.<br>
+2. Alt bacak yastığı ayak bileklerinin hemen üstünde, baldır arkasında.<br>
+3. Elleri yan tutacaklara sıkıca tut.<br>
+4. Topuklarla aşağı doğru bas — bacakları olabildiğince aşağı bükerek hamstringleri sık.<br>
+5. En alt noktada 1–2 saniye sıkıştır.<br>
+6. 3 saniye sayarak kontrollü yukarı döndür, tam başlangıca git.<br><br>
+<strong>Neden RDL'den sonra önemli:</strong> RDL hamstringleri uzun pozisyonda çalıştırır, leg curl kısa pozisyonda izole eder. İkisi birlikte hamstringleri her açıdan çalıştırır.<br><br>
+<strong>Sık hata:</strong> Kalçanın mindenden kalkması (ağırlığı azalt), momentum ile sallamak, tam aşağı inmemek.</div>
+        <div class="mtags"><span class="mtag pp">Hamstring ★★</span><span class="mtag pp">Biceps Femoris</span></div>
+      </div>
+    </div>
+
+    <div class="ex-card stripe-cyan" onclick="toggleCard(this)">
+      <div class="ex-row">
+        <div class="ex-img" data-gif="Cable Crunch / Crunch">
+          <svg viewBox="0 0 80 64" fill="none">
+            <rect x="30" y="4" width="20" height="10" rx="3" fill="#1e1e38" stroke="#33335a" stroke-width="1"/>
+            <line x1="40" y1="14" x2="40" y2="26" stroke="#44445a" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <line x1="40" y1="26" x2="36" y2="46" stroke="#00cfff" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="40" cy="20" r="6" fill="#1a1a30" stroke="#00cfff" stroke-width="1.5"/>
+            <line x1="40" y1="26" x2="32" y2="22" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="26" x2="48" y2="22" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36" y1="46" x2="28" y2="54" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36" y1="46" x2="44" y2="54" stroke="#00cfff" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="58" x2="62" y2="58" stroke="#33335a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="ex-info">
+          <div class="ex-name">Cable Crunch / Crunch</div>
+          <div class="ex-weight" style="background:rgba(0,207,255,.1);border-color:rgba(0,207,255,.25);color:var(--cyan);">⏱️ 15–20 tekrar</div>
+          <div class="ex-chips"><span class="chip chip-green">3 Set</span><span class="chip">60 sn</span></div>
+        </div>
+        <div class="ex-chevron">▼</div>
+      </div>
+      <div class="ex-detail">
+        <div class="detail-stats">
+          <div class="dstat"><span class="dv">3</span><span class="dl">Set</span></div>
+          <div class="dstat"><span class="dv">15–20</span><span class="dl">Tekrar</span></div>
+          <div class="dstat"><span class="dv">45sn</span><span class="dl">Dinlenme</span></div>
+          <div class="dstat"><span class="dv">Kontrol</span><span class="dl">Tempo</span></div>
+        </div>
+        <div class="ex-note nc"><strong>Nasıl yapılır — adım adım:</strong><br><br>
+<strong>Cable Crunch (makine varsa):</strong><br>
+1. Kablo makinesine ip tak, tutacağı üst konuma getir. Makinenin önünde diz üstüne çök.<br>
+2. İpi iki elinle tut, elleri kulak yanına ya da şakağa getir — eller sabit, hareket boyunca hareket etmemeli.<br>
+3. Kalçayı sabit tut — aşağı çekme hareketi sadece karın kasından gelmeli.<br>
+4. 2 saniye sayarak göğsü dizlere doğru kıv, karın kaslarında yanmayı hisset.<br>
+5. 2 saniye sayarak kontrollü geri dön.<br><br>
+<strong>Zemin Crunch (alternatif):</strong><br>
+1. Sırt üstü yat, dizler bükülü, ayaklar yerde.<br>
+2. Elleri şakağa koy, çeneyi göğse değdirme — bakış tavan.<br>
+3. Kürek kemiklerini yerden kaldır, beli yerde tut — tam oturma hareketi değil.<br>
+4. 2 sn yukarda sıkıştır, kontrollü in.<br><br>
+<strong>Önemli hatırlatma:</strong> Karın kasları antrenmanla büyür, beslenmeyle görünür. İkisi ayrı süreç.</div>
+        <div class="mtags"><span class="mtag pc">Rectus Abdominis ★</span><span class="mtag pc">Obliques</span></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /p2 -->
+
+
+<!-- ══════════ PLAN & INFO ══════════ -->
+<div class="panel" id="p3">
+  <div class="info-tabs">
+    <button class="itab active" onclick="switchInfo(0,this)">📈 12 Hafta</button>
+    <button class="itab" onclick="switchInfo(1,this)">🍽️ Beslenme</button>
+    <button class="itab" onclick="switchInfo(2,this)">📱 Uygulamalar</button>
+    <button class="itab" onclick="switchInfo(3,this)">⚡ Kurallar</button>
+  </div>
+
+  <div class="ipanel active" id="ip0">
+    <div class="prog-table" id="progTable"></div>
+    <div style="background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;padding:12px;margin-top:10px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gold);margin-bottom:6px;">⚙️ Progressive Overload</div>
+      <p style="font-size:11px;color:#9090c0;line-height:1.6;">Tüm setlerde üst tekrar sınırına ulaştığında → sonraki hafta <strong style="color:var(--gold)">+2.5 kg</strong>. Örnek: Bench 3×10 tamamlandı → 27.5 kg ile 3×8 başla.</p>
+    </div>
+  </div>
+
+  <div class="ipanel" id="ip1">
+    <div class="nut-grid">
+      <div class="ncard nc-kcal"><div class="nv">2500</div><div class="nu">kcal/gün</div><div class="nn">Kalori</div></div>
+      <div class="ncard nc-prot"><div class="nv">155g</div><div class="nu">gram/gün</div><div class="nn">Protein</div></div>
+      <div class="ncard nc-carb"><div class="nv">280g</div><div class="nu">gram/gün</div><div class="nn">Karbonhidrat</div></div>
+      <div class="ncard nc-fat"><div class="nv">70g</div><div class="nu">gram/gün</div><div class="nn">Yağ</div></div>
+      <div class="ncard nc-water"><div class="nv">3.5L</div><div class="nu">litre/gün</div><div class="nn">Su</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;">
+      <div style="background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:11px;">
+        <div style="font-weight:700;color:var(--gold);font-size:10px;margin-bottom:3px;">🕐 Spor Öncesi (1–1.5 saat)</div>
+        <div style="font-size:11px;color:#a0a0c0;line-height:1.5;">Yulaf + muz, tam buğday ekmek + yumurta. Karbonhidrat ağırlıklı.</div>
+      </div>
+      <div style="background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:11px;">
+        <div style="font-weight:700;color:var(--green);font-size:10px;margin-bottom:3px;">⚡ Spor Sonrası (30–45 dk)</div>
+        <div style="font-size:11px;color:#a0a0c0;line-height:1.5;">Yoğurt + muz veya whey + meyve. En önemli öğün.</div>
+      </div>
+      <div style="background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:11px;">
+        <div style="font-weight:700;color:var(--red);font-size:10px;margin-bottom:3px;">🌙 Yatmadan Önce</div>
+        <div style="font-size:11px;color:#a0a0c0;line-height:1.5;">Lor peyniri veya süzme yoğurt. Gece toparlanmayı destekler.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ipanel" id="ip2">
+    <div class="app-card">
+      <div class="app-icon" style="background:rgba(255,0,51,.15);">💪</div>
+      <div class="app-info">
+        <div class="app-name">Strong</div>
+        <div class="app-desc">Antrenman takip uygulaması. Her set, her kilo, her tekrar. Haftalık grafik.</div>
+        <div class="app-use">iOS & Android · Ücretsiz</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-icon" style="background:rgba(0,230,118,.15);">🍽️</div>
+      <div class="app-info">
+        <div class="app-name">MyFitnessPal</div>
+        <div class="app-desc">Günlük makro takibi. Türk yiyecekleri veritabanında mevcut.</div>
+        <div class="app-use">iOS & Android · İlk 4 hafta günlük kullan</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-icon" style="background:rgba(0,207,255,.15);">😴</div>
+      <div class="app-info">
+        <div class="app-name">Sleep Cycle</div>
+        <div class="app-desc">Uyku kalitesi ve süresi takibi. Kas gelişiminin %40'ı uyku sırasında olur.</div>
+        <div class="app-use">iOS & Android · Her gece kullan</div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-icon" style="background:rgba(155,89,255,.15);">📸</div>
+      <div class="app-info">
+        <div class="app-name">Progress / Body</div>
+        <div class="app-desc">Haftalık vücut fotoğrafı karşılaştırması. Aynada göremediğini gösterir.</div>
+        <div class="app-use">Pazar sabahı aynı pozisyonda çek</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ipanel" id="ip3">
+    <div class="rules-box">
+      <h3>⚡ ALTIN KURALLAR</h3>
+      <div class="rule"><div class="rn">1</div><div><strong>Form önce.</strong> Dün bench press'te 25 kg ile başladın. Bu doğru. Ağırlık 2. haftadan itibaren artar.</div></div>
+      <div class="rule"><div class="rn">2</div><div><strong>Her seti Strong'a gir.</strong> Haftalık grafikte ilerlemeyi görmek en büyük motivasyon.</div></div>
+      <div class="rule"><div class="rn">3</div><div><strong>Uyku tartışmasız.</strong> 7 saatin altı o haftanın gelişimini yavaşlatır.</div></div>
+      <div class="rule"><div class="rn">4</div><div><strong>Face pull asla atlanmaz.</strong> Bench + shoulder press yapan herkes arka omuzunu dengelemeli.</div></div>
+      <div class="rule"><div class="rn">5</div><div><strong>Kas ağrısı ≠ Eklem ağrısı.</strong> DOMS normaldir. Keskin eklem ağrısı = dur.</div></div>
+      <div class="rule"><div class="rn">6</div><div><strong>Kreatin 5g/gün,</strong> her gün. Antrenman olsun olmasın. Sabah kahvaltıyla al.</div></div>
+      <div class="rule"><div class="rn">7</div><div><strong>12. haftada deload.</strong> Tüm ağırlıkları %50 düşür, aynı hareketleri yap.</div></div>
+    </div>
+  </div>
+</div><!-- /p3 -->
+
+
+<script>
+// ─── HAFTALIK AĞIRLIK VERİLERİ ─────────────────────────────────────────────
+// format: { exercise_id: [hf1, hf2, hf3, hf4, hf5, hf6, hf7, hf8, hf9, hf10, hf11, hf12] }
+const weeklyWeights = {
+  bench:       ["25 kg","25 kg","27.5 kg","30 kg","32.5 kg","35 kg","37.5 kg","40 kg","42.5 kg","45 kg","47.5 kg","50 kg"],
+  incline:     ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","16 kg","16 kg","18 kg","18 kg"],
+  lateral:     ["4 kg","4 kg","5 kg","5 kg","6 kg","6 kg","7 kg","7 kg","8 kg","8 kg","9 kg","9 kg"],
+  triceps_push:["10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","16 kg","16 kg","18 kg","18 kg","20 kg","20 kg"],
+  squat:       ["BW","BW/Bar","20 kg","20 kg","30 kg","35 kg","40 kg","45 kg","50 kg","52.5 kg","55 kg","60 kg"],
+  lat:         ["30 kg","30 kg","35 kg","35 kg","40 kg","42.5 kg","45 kg","47.5 kg","50 kg","52.5 kg","55 kg","57.5 kg"],
+  row:         ["25 kg","25 kg","27.5 kg","30 kg","32.5 kg","35 kg","37.5 kg","40 kg","42.5 kg","45 kg","47.5 kg","50 kg"],
+  facepull:    ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg"],
+  curl:        ["15 kg","15 kg","17.5 kg","17.5 kg","20 kg","20 kg","22.5 kg","22.5 kg","25 kg","25 kg","27.5 kg","27.5 kg"],
+  hammer:      ["10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","16 kg","16 kg","18 kg","18 kg"],
+  rdl:         ["20 kg","20 kg","25 kg","25 kg","30 kg","35 kg","37.5 kg","40 kg","42.5 kg","45 kg","47.5 kg","50 kg"],
+  ohp:         ["20 kg","20 kg","22.5 kg","22.5 kg","25 kg","25 kg","27.5 kg","27.5 kg","30 kg","30 kg","32.5 kg","32.5 kg"],
+  arnold:      ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg"],
+  "21s":       ["10 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg","18 kg"],
+  oh_tri:      ["10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg","18 kg","18 kg"],
+  lunge:       ["BW","BW","BW","5 kg","7.5 kg","7.5 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg"],
+  legpress:    ["40 kg","40 kg","50 kg","50 kg","60 kg","65 kg","70 kg","75 kg","80 kg","85 kg","90 kg","95 kg"],
+  cable_flye:  ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg"],
+  lateral_c:   ["4 kg","4 kg","5 kg","5 kg","6 kg","6 kg","7 kg","7 kg","8 kg","8 kg","9 kg","9 kg"],
+  leg_ext:     ["20 kg","20 kg","25 kg","25 kg","30 kg","32.5 kg","35 kg","37.5 kg","40 kg","42.5 kg","45 kg","47.5 kg"],
+  leg_curl:    ["20 kg","20 kg","25 kg","25 kg","30 kg","32.5 kg","35 kg","37.5 kg","40 kg","42.5 kg","45 kg","47.5 kg"],
+  shrug:       ["40 kg","40 kg","42.5 kg","45 kg","47.5 kg","50 kg","52.5 kg","55 kg","57.5 kg","60 kg","62.5 kg","65 kg"],
+  pullover:    ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg"],
+  rev_flye:    ["5 kg","5 kg","6 kg","6 kg","7 kg","7 kg","8 kg","8 kg","9 kg","9 kg","10 kg","10 kg"],
+  hammer:      ["8 kg","8 kg","10 kg","10 kg","12 kg","12 kg","14 kg","14 kg","15 kg","15 kg","17 kg","17 kg"],
+};
+
+// Her haftanın özet hedefi (gösterim için)
+const weekTargets = {
+  1:  [["Barbell Bench Press","25 kg","3×8"],["OHP / Shoulder","20 kg","3×6"],["Squat","Goblet/BW","3×8"],["RDL","20 kg","3×10"]],
+  2:  [["Barbell Bench Press","25 kg","3×9"],["OHP / Shoulder","20 kg","3×7"],["Squat","Bar 20 kg","3×8"],["RDL","20 kg","3×11"]],
+  3:  [["Barbell Bench Press","27.5 kg","3×8"],["OHP / Shoulder","22.5 kg","3×7"],["Squat","20 kg","3×8"],["RDL","25 kg","3×10"]],
+  4:  [["Barbell Bench Press","30 kg","3×8"],["OHP / Shoulder","22.5 kg","3×8"],["Squat","20 kg","4×8"],["RDL","25 kg","3×11"]],
+  5:  [["Barbell Bench Press","32.5 kg","4×8"],["OHP / Shoulder","25 kg","4×7"],["Squat","30 kg","3×8"],["RDL","30 kg","4×10"]],
+  6:  [["Barbell Bench Press","35 kg","4×8"],["OHP / Shoulder","25 kg","4×8"],["Squat","35 kg","3×9"],["RDL","35 kg","4×10"]],
+  7:  [["Barbell Bench Press","37.5 kg","4×9"],["OHP / Shoulder","27.5 kg","4×8"],["Squat","40 kg","3×9"],["RDL","37.5 kg","4×10"]],
+  8:  [["Barbell Bench Press","40 kg","4×10"],["OHP / Shoulder","27.5 kg","4×9"],["Squat","45 kg","4×10"],["RDL","40 kg","4×11"]],
+  9:  [["Barbell Bench Press","42.5 kg","4×8"],["OHP / Shoulder","30 kg","4×8"],["Squat","50 kg","4×8"],["RDL","42.5 kg","4×10"]],
+  10: [["Barbell Bench Press","45 kg","4×8"],["OHP / Shoulder","30 kg","4×9"],["Squat","52.5 kg","4×9"],["RDL","45 kg","4×10"]],
+  11: [["Barbell Bench Press","47.5 kg","4×9"],["OHP / Shoulder","32.5 kg","4×8"],["Squat","55 kg","4×9"],["RDL","47.5 kg","4×11"]],
+  12: [["Barbell Bench Press","50 kg","4×10"],["OHP / Shoulder","32.5 kg","4×10"],["Squat","60 kg","4×10"],["RDL","50 kg","4×12"]],
+};
+
+const phaseData = {
+  1: {cls:'p1', icon:'🎯', title:'FAZ 1 — TEKNİK & ADAPTASYON', desc:'Hafif ağırlık, form önceliği. Sinir sistemi adapte oluyor. Acele etme.', phaseName:'FAZ 1', phaseColor:'var(--red)', phaseBg:'rgba(255,0,51,.15)'},
+  2: {cls:'p1', icon:'🎯', title:'FAZ 1 — TEKNİK & ADAPTASYON', desc:'Form oturdu, biraz daha güven. Ağırlık artırılabilir.', phaseName:'FAZ 1', phaseColor:'var(--red)', phaseBg:'rgba(255,0,51,.15)'},
+  3: {cls:'p1', icon:'🎯', title:'FAZ 1 — SON HAFTA', desc:'Artık hareketler tanıdık. Faz 2 için hazırlanıyorsun.', phaseName:'FAZ 1', phaseColor:'var(--red)', phaseBg:'rgba(255,0,51,.15)'},
+  4: {cls:'p1', icon:'🎯', title:'FAZ 1 — TAMAMLANIYOR', desc:'Son hafta. Bir sonraki antrenman Faz 2 başlıyor!', phaseName:'FAZ 1', phaseColor:'var(--red)', phaseBg:'rgba(255,0,51,.15)'},
+  5: {cls:'p2', icon:'🔥', title:'FAZ 2 — HACİM & YOĞUNLUK', desc:'Set ve ağırlık arttı. İlk görsel değişim bu dönemde başlar.', phaseName:'FAZ 2', phaseColor:'var(--orange)', phaseBg:'rgba(255,107,43,.15)'},
+  6: {cls:'p2', icon:'🔥', title:'FAZ 2 — HACİM & YOĞUNLUK', desc:'Ayna testi bu dönemde geçilir. Beslenme şimdi kritik.', phaseName:'FAZ 2', phaseColor:'var(--orange)', phaseBg:'rgba(255,107,43,.15)'},
+  7: {cls:'p2', icon:'🔥', title:'FAZ 2 — GÜÇ + HACİM', desc:'En zorlu dönem başlıyor. Her sette form bozulmamalı.', phaseName:'FAZ 2', phaseColor:'var(--orange)', phaseBg:'rgba(255,107,43,.15)'},
+  8: {cls:'p2', icon:'🔥', title:'FAZ 2 — SON HAFTA', desc:'Faz 2 bitiyor. Vücut artık tamamen adapte oldu.', phaseName:'FAZ 2', phaseColor:'var(--orange)', phaseBg:'rgba(255,107,43,.15)'},
+  9: {cls:'p3', icon:'💎', title:'FAZ 3 — BİLEŞİK BÜYÜME', desc:'Ağırlıklar artıyor, kaslar büyüyor. Hedefe çok yakınsın.', phaseName:'FAZ 3', phaseColor:'var(--green)', phaseBg:'rgba(0,230,118,.15)'},
+  10:{cls:'p3', icon:'💎', title:'FAZ 3 — BİLEŞİK BÜYÜME', desc:'Bench hedefi 45 kg. 3 ay önce 25 kg ile başladın.', phaseName:'FAZ 3', phaseColor:'var(--green)', phaseBg:'rgba(0,230,118,.15)'},
+  11:{cls:'p3', icon:'💎', title:'FAZ 3 — SON HAMLE', desc:'Son 2 hafta. Kendini zorla ama formdan taviz verme.', phaseName:'FAZ 3', phaseColor:'var(--green)', phaseBg:'rgba(0,230,118,.15)'},
+  12:{cls:'p3', icon:'🏆', title:'FAZ 3 — SON HAFTA!', desc:'12. hafta. Deload haftası. %50 ağırlıkla aynı hareketler. Kutla!', phaseName:'FAZ 3', phaseColor:'var(--green)', phaseBg:'rgba(0,230,118,.15)'},
+};
+
+let currentWeek = 1;
+
+// ─── WEEK BUTTONS ────────────────────────────────────────────────────────────
+function buildWeekButtons() {
+  const container = document.getElementById('weekBtns');
+  for(let w=1; w<=12; w++) {
+    const btn = document.createElement('button');
+    btn.className = 'wk-btn' + (w<=4?' phase1':w<=8?' phase2':' phase3') + (w===1?' active':'');
+    btn.textContent = w;
+    btn.onclick = () => selectWeek(w);
+    container.appendChild(btn);
+  }
+}
+
+function selectWeek(w) {
+  currentWeek = w;
+  document.querySelectorAll('.wk-btn').forEach((b,i) => b.classList.toggle('active', i===w-1));
+  updateWeekUI();
+}
+
+function updateWeekUI() {
+  const w = currentWeek;
+  const pd = phaseData[w];
+
+  // badge
+  document.getElementById('badge-week').textContent = w;
+  const pt = document.getElementById('badge-phase');
+  pt.textContent = pd.phaseName;
+  pt.style.background = pd.phaseBg;
+  pt.style.color = pd.phaseColor;
+
+  // phase banner
+  const pb = document.getElementById('phaseBanner');
+  pb.className = 'phase-banner ' + pd.cls;
+  document.getElementById('phaseIcon').textContent = pd.icon;
+  document.getElementById('phaseTitle').textContent = pd.title;
+  document.getElementById('phaseDesc').textContent = pd.desc;
+
+  // targets grid
+  const tg = document.getElementById('targetsGrid');
+  tg.innerHTML = '';
+  (weekTargets[w] || []).forEach(([name, kg, sets]) => {
+    const phase = w<=4?'':''.concat(w<=8?'phase2':'phase3');
+    tg.innerHTML += `<div class="tgt"><div class="tgt-name">${name}</div><div class="tgt-val">${kg}</div><div class="tgt-sets">${sets}</div></div>`;
+  });
+
+  // update weight badges on cards
+  document.querySelectorAll('[data-exercise]').forEach(el => {
+    const ex = el.getAttribute('data-exercise');
+    const weights = weeklyWeights[ex];
+    if(weights) {
+      const val = weights[w-1];
+      el.textContent = '⚖️ ' + val;
+      el.className = 'ex-weight' + (w<=4?'':w<=8?' phase2':' phase3');
+    }
+  });
+
+  // update detail-stat kg spans
+  document.querySelectorAll('[data-kg]').forEach(el => {
+    const ex = el.getAttribute('data-kg');
+    const weights = weeklyWeights[ex];
+    if(weights) el.textContent = weights[w-1];
+  });
+
+  // update sets/reps for key exercises based on phase
+  const setRepsMap = {
+    bench: w<=4?['3','8–10']:['4','8–10'],
+    ohp:   w<=4?['3','6–8']:['4','6–8'],
+  };
+  Object.entries(setRepsMap).forEach(([ex,[sets,reps]]) => {
+    const se = document.querySelector(`[data-sets="${ex}"]`);
+    const re = document.querySelector(`[data-reps="${ex}"]`);
+    if(se) se.textContent = sets;
+    if(re) re.textContent = reps;
+  });
+}
+
+// ─── SET LOGGER ──────────────────────────────────────────────────────────────
+function buildSetLoggers() {
+  document.querySelectorAll('[data-log]').forEach(logger => {
+    const ex = logger.getAttribute('data-log');
+    const container = logger.querySelector('.sl-rows');
+    if(!container) return;
+    const numSets = ['bench','lat','curl'].includes(ex) ? 4 : 3;
+    for(let s=1; s<=numSets; s++) {
+      container.innerHTML += `
+        <div class="sl-row">
+          <div class="sl-set">${s}</div>
+          <div><input class="sl-input" type="number" placeholder="kg" inputmode="decimal"><div class="sl-input-label">Kilo</div></div>
+          <div><input class="sl-input" type="number" placeholder="rep" inputmode="numeric"><div class="sl-input-label">Tekrar</div></div>
+          <button class="sl-check" onclick="toggleCheck(this)">○</button>
+        </div>`;
+    }
+  });
+}
+
+function toggleCheck(btn) {
+  btn.classList.toggle('done');
+  btn.textContent = btn.classList.contains('done') ? '✓' : '○';
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function switchDay(i) {
+  document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('active',i===j));
+  document.querySelectorAll('.day-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleCard(card) { card.classList.toggle('open'); }
+function switchInfo(i,btn) {
+  document.querySelectorAll('.ipanel').forEach((p,j)=>p.classList.toggle('active',i===j));
+  document.querySelectorAll('.itab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─── PROGRESS TABLE ──────────────────────────────────────────────────────────
+function buildProgressTable() {
+  const table = document.getElementById('progTable');
+  const rows = [
+    ['HAFTA','BENCH PRESS','OHP','SQUAT'],
+    ['1–2','25 kg · 3×8','20 kg · 3×6','BW · 3×8'],
+    ['3–4','27.5–30 kg · 3×8','22.5 kg · 3×8','20 kg · 3×8'],
+    ['5–6','32.5–35 kg · 4×8','25 kg · 4×8','30–35 kg · 3×9'],
+    ['7–8','37.5–40 kg · 4×10','27.5 kg · 4×9','40–45 kg · 4×10'],
+    ['9–10','42.5–45 kg · 4×8','30 kg · 4×8','50–52.5 kg · 4×9'],
+    ['11–12','47.5–50 kg · 4×10','32.5 kg · 4×10','55–60 kg · 4×10'],
+  ];
+  const phase = currentWeek<=4?1:currentWeek<=8?2:3;
+  rows.forEach((row,ri) => {
+    const div = document.createElement('div');
+    const isCurrentPhase = (ri>=1 && ri<=2 && phase===1) || (ri>=3 && ri<=4 && phase===2) || (ri>=5 && ri<=6 && phase===3);
+    div.className = 'prog-row' + (ri===0?' hdr':'') + (isCurrentPhase?' current-week':'');
+    div.innerHTML = row.map((cell,ci) => {
+      const wkClass = ci===0 ? (isCurrentPhase ? 'prog-wk cw' : 'prog-wk') : '';
+      return `<div class="${wkClass}">${cell}</div>`;
+    }).join('');
+    table.appendChild(div);
+  });
+}
+
+// ─── GIF INTEGRATION ─────────────────────────────────────────────────────────
+const exerciseGifs = {
+  "Barbell Bench Press":         "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif",
+  "Dumbbell İncline Press 30°":  "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Dumbbell-Press.gif",
+  "Cable Lateral Raise":         "https://fitnessprogramer.com/wp-content/uploads/2021/06/Cable-Lateral-Raise.gif",
+  "Cable Flye":                  "https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Fly.gif",
+  "Single Arm Cable Curl":       "https://fitnessprogramer.com/wp-content/uploads/2021/06/Single-Arm-Cable-Curl.gif",
+  "Lateral Raise":               "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif",
+  "Triceps Rope Pushdown":       "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pushdown.gif",
+  "Barbell Back Squat":          "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Squat.gif",
+  "Plank (Ön + Yan)":           "https://fitnessprogramer.com/wp-content/uploads/2021/02/Plank.gif",
+  "Lat Pulldown (Geniş Tutuş)": "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+  "Seated Cable Row":            "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif",
+  "Face Pull":                   "https://fitnessprogramer.com/wp-content/uploads/2021/02/Face-Pull.gif",
+  "Barbell Curl":                "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Curl.gif",
+  "Hammer Curl":                 "https://fitnessprogramer.com/wp-content/uploads/2021/02/Hammer-Curl.gif",
+  "Romanian Deadlift (RDL)":     "https://fitnessprogramer.com/wp-content/uploads/2021/02/Romanian-Deadlift.gif",
+  "Dead Bug (Core)":             "https://fitnessprogramer.com/wp-content/uploads/2021/06/Dead-Bug.gif",
+  "Military Press (Barbell)":    "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Overhead-Press.gif",
+  "Arnold Press":                "https://fitnessprogramer.com/wp-content/uploads/2021/02/Arnold-Press.gif",
+  "21s — Biceps Finisher":       "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Curl.gif",
+  "Overhead Triceps Extension":  "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Triceps-Extension.gif",
+  "Dumbbell Walking Lunge":      "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lunge.gif",
+  "Dumbbell Pullover":           "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Pullover.gif",
+  "Barbell Shrug":               "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Shrug.gif",
+  "Hammer Curl":                 "https://fitnessprogramer.com/wp-content/uploads/2021/02/Hammer-Curl.gif",
+  "Reverse Cable Flye":          "https://fitnessprogramer.com/wp-content/uploads/2021/06/Reverse-Cable-Fly.gif",
+  "Serratus Punch":              "https://fitnessprogramer.com/wp-content/uploads/2022/03/Serratus-Punch.gif",
+  "Leg Extension":               "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Extension.gif",
+  "Seated Leg Curl":             "https://fitnessprogramer.com/wp-content/uploads/2021/06/Seated-Leg-Curl.gif",
+  "Leg Press":                   "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Press.gif",
+  "Cable Crunch / Crunch":       "https://fitnessprogramer.com/wp-content/uploads/2021/02/Cable-Crunch.gif",
+};
+
+function loadGifs() {
+  document.querySelectorAll('[data-gif]').forEach(container => {
+    const name = container.getAttribute('data-gif');
+    const gif = exerciseGifs[name];
+    if(gif) {
+      container.style.background = "#0a0a14";
+      container.innerHTML = `<img src="${gif}" alt="${name}"
+        style="width:100%;height:100%;object-fit:contain;padding:2px;"
+        onerror="this.style.display='none'">`;
+    }
+  });
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  buildWeekButtons();
+  buildSetLoggers();
+  buildProgressTable();
+  updateWeekUI();
+  loadGifs();
+});
+</script>
+</body>
+</html>
